@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.3-draft
+ * @maddimathon/design-system-utilities@0.4.3
  * @license MIT
  */
 import { globSync } from 'glob';

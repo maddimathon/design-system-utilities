@@ -19,6 +19,19 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.4.3** — 2026-11-28
+
+### Misc. Breaking
+- Removed css and assets/icons from the npm files inclusion
+
+### Changed
+- Restored the `hyphens: auto` for mobile screen widths as part of
+  `typography-base` mixin
+
+### Fixed
+- Updated to utility-sass@0.3.3 and utility-astro@0.3.1
+
+
 ## **0.4.2** — 2026-11-25
 
 Added flow margin utility classes.

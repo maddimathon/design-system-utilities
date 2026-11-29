@@ -22,7 +22,14 @@ $_mixin_buttonColourSingle: meta.get-mixin('snippet-button-colour-single-state')
 ///
 /// @since 0.1.0-beta
 ///
-@mixin snippet-support-skip-links($mixin_button: null, $mixin_button_colour_single_state: null) {
+@mixin snippet-support-skip-links(
+    $page_top: var-scroll-padding-top(),
+    $focus_top: var-style(flow-margin-firm-start),
+    $zIndex: var-z-index(skip-link),
+    $mixin_button: null,
+    $mixin_button_colour_single_state: null,
+    $args...
+) {
     $mixin_button: config.config-valid-mixin(
         $mixin_button,
         '$mixin_button',
@@ -38,9 +45,10 @@ $_mixin_buttonColourSingle: meta.get-mixin('snippet-button-colour-single-state')
     );
 
     @include utils.snippet-support-skip-links(
-            $focus_top: var-scroll-padding-top(),
-            $zIndex: var-z-index(skip-link),
-            $includeBaseStyles: false
+            $focus_top: $page_top,
+            $zIndex: $zIndex,
+            $includeBaseStyles: false,
+            $args...
         )
         using ($location) {
         @if $location == link-root {
@@ -72,7 +80,7 @@ $_mixin_buttonColourSingle: meta.get-mixin('snippet-button-colour-single-state')
                 }
             }
         } @else if $location == link-focus-or-active {
-            top: calc(var-scroll-padding-top() + var-style(flow-margin-firm-start));
+            top: calc($page_top + $focus_top);
 
             @content ($location);
         } @else {
