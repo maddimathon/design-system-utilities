@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.3
+ * @maddimathon/design-system-utilities@0.4.4-draft
  * @license MIT
  */
 import { arrayUnique, mergeArgs, objectMap, slugify } from '@maddimathon/utility-typescript';

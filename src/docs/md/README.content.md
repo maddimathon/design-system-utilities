@@ -20,7 +20,7 @@ or
 
 <!--README_INSTALL-->
 ```bash
-npm i -D github:maddimathon/design-system-utilities#semver:~0.4.3
+npm i -D github:maddimathon/design-system-utilities#semver:~0.4.4
 ```
 <!--/README_INSTALL-->
 
