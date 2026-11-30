@@ -32118,8 +32118,7 @@ body {
     align-items: start;
     grid-auto-flow: row;
     grid-auto-flow: row dense;
-    grid-template-columns: 1fr fit-content(0);
-    grid-template-columns: 1fr min-content;
+    grid-template-columns: 1fr;
     grid-auto-rows: auto;
     margin-block: var(
             --flow-margin-firm-end,
@@ -32189,6 +32188,12 @@ body {
         color var(--tr-time-fast, 250ms) ease-out;
     cursor: text;
     z-index: 1;
+}
+@media (width >= 25em) {
+    .link-card {
+        grid-template-columns: 1fr fit-content(0);
+        grid-template-columns: 1fr min-content;
+    }
 }
 .link-card__body,
 .link-card__description,
@@ -32491,13 +32496,15 @@ body {
     );
 }
 
-.link-card > .link-card__body,
-.link-card > .link-card__date,
-.link-card > .link-card__footer,
-.link-card > .link-card__heading,
-.link-card > .link-card__hgroup,
-.link-card > .link-card__tag-list {
-    grid-column: 1;
+@media (width >= 25em) {
+    .link-card > .link-card__body,
+    .link-card > .link-card__date,
+    .link-card > .link-card__footer,
+    .link-card > .link-card__heading,
+    .link-card > .link-card__hgroup,
+    .link-card > .link-card__tag-list {
+        grid-column: 1;
+    }
 }
 .link-card .link-card__hgroup {
     align-content: start;
@@ -32522,12 +32529,14 @@ body {
     grid-row: 1;
     margin-block-start: 0 !important;
 }
-.link-card > .link-card__heading:has(+ .link-card__link--icon:last-child),
-.link-card > .link-card__hgroup:has(+ .link-card__link--icon:last-child) {
-    grid-row: 1 / 7;
-    align-self: center;
-    margin-block-end: 0 !important;
-    padding-block-end: 0 !important;
+@media (width >= 25em) {
+    .link-card > .link-card__heading:has(+ .link-card__link--icon:last-child),
+    .link-card > .link-card__hgroup:has(+ .link-card__link--icon:last-child) {
+        grid-row: 1 / 7;
+        align-self: center;
+        margin-block-end: 0 !important;
+        padding-block-end: 0 !important;
+    }
 }
 .link-card .link-card__tag-list {
     flex-direction: row;
@@ -32572,8 +32581,6 @@ body {
     cursor: pointer;
 }
 .link-card .link-card__link--icon {
-    grid-column: 2;
-    grid-row: 1 / 7;
     --fallback-display: flex;
     --display: flex;
     display: var(--fallback-display, flex);
@@ -32585,15 +32592,14 @@ body {
     justify-items: center;
     align-content: center;
     align-items: center;
-    padding-inline-start: var(
+    width: auto;
+    margin-block-start: var(
         --flow-margin-firm-start,
         var(
             --fallback-flow-margin-firm-start,
             var(--mrg-firm-400, var(--fallback-mrg-firm-400, 1.25rem))
         )
     );
-    height: 100%;
-    width: auto;
     cursor: pointer;
 }
 .link-card .link-card__link--icon .icon {
@@ -32611,6 +32617,21 @@ body {
     bottom: 0;
     left: 0;
     z-index: -1;
+}
+@media (width >= 25em) {
+    .link-card .link-card__link--icon {
+        grid-column: 2;
+        grid-row: 1 / 7;
+        height: 100%;
+        margin-block-start: 0;
+        padding-inline-start: var(
+            --flow-margin-firm-start,
+            var(
+                --fallback-flow-margin-firm-start,
+                var(--mrg-firm-400, var(--fallback-mrg-firm-400, 1.25rem))
+            )
+        );
+    }
 }
 .link-card .link-card__heading .link-card__link {
     --fallback-display: inline;
@@ -33045,48 +33066,16 @@ body {
 }
 
 .link-cards-container {
-    --fallback-display: grid;
-    --display: grid;
-    display: var(--fallback-display, grid);
+    --fallback-display: flex;
+    --display: flex;
+    display: var(--fallback-display, flex);
     position: relative;
-    justify-content: center;
-    justify-items: stretch;
-    align-content: start;
-    align-items: start;
-    grid-auto-rows: auto;
-    grid-auto-flow: row;
-    grid-auto-flow: row dense;
-    gap: var(
-            --flow-margin,
-            var(
-                --fallback-flow-margin,
-                var(--mrg-soft-400, var(--fallback-mrg-soft-400, 0.78125rem))
-            )
-        )
-        var(
-            --flow-margin-firm-start,
-            var(
-                --fallback-flow-margin-firm-start,
-                var(--mrg-firm-400, var(--fallback-mrg-firm-400, 1.25rem))
-            )
-        );
-    --fallback-grid-template-columns--page: repeat(auto-fit, minmax(16em, 1fr));
-    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
-    --fallback-grid-template-columns--page: repeat(
-        auto-fit,
-        minmax(
-            calc(var(--width-content, var(--fallback-width-content)) / 2.25),
-            1fr
-        )
-    );
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(
-            calc(var(--width-content, var(--fallback-width-content)) / 2.25),
-            1fr
-        )
-    );
-    grid-auto-rows: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    justify-content: start;
+    align-content: center;
+    align-items: stretch;
 }
 .link-cards-container > * {
     --fallback-grid-column: auto;
@@ -33214,6 +33203,62 @@ body {
     ) !important;
 }
 
+@media (width >= 25em) {
+    .link-cards-container {
+        --fallback-display: grid;
+        --display: grid;
+        display: var(--fallback-display, grid);
+        position: relative;
+        justify-content: center;
+        justify-items: stretch;
+        align-content: start;
+        align-items: start;
+        grid-auto-rows: auto;
+        grid-auto-flow: row;
+        grid-auto-flow: row dense;
+        gap: var(
+                --flow-margin,
+                var(
+                    --fallback-flow-margin,
+                    var(
+                        --mrg-soft-400,
+                        var(--fallback-mrg-soft-400, 0.78125rem)
+                    )
+                )
+            )
+            var(
+                --flow-margin-firm-start,
+                var(
+                    --fallback-flow-margin-firm-start,
+                    var(--mrg-firm-400, var(--fallback-mrg-firm-400, 1.25rem))
+                )
+            );
+        --fallback-grid-template-columns--page: repeat(
+            auto-fit,
+            minmax(16em, 1fr)
+        );
+        grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+        --fallback-grid-template-columns--page: repeat(
+            auto-fit,
+            minmax(
+                calc(
+                    var(--width-content, var(--fallback-width-content)) / 2.25
+                ),
+                1fr
+            )
+        );
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(
+                calc(
+                    var(--width-content, var(--fallback-width-content)) / 2.25
+                ),
+                1fr
+            )
+        );
+        grid-auto-rows: auto;
+    }
+}
 .link-cards-container .link-card .link-card__heading,
 .link-cards-container .link-card .link-card__subheading {
     hyphens: auto;

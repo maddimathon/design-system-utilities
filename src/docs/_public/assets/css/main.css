@@ -21053,8 +21053,7 @@ body
     align-items: start;
     grid-auto-flow: row;
     grid-auto-flow: row dense;
-    grid-template-columns: 1fr fit-content(0);
-    grid-template-columns: 1fr min-content;
+    grid-template-columns: 1fr;
     grid-auto-rows: auto;
     margin-top: 0.46875rem;
     margin-bottom: 0.46875rem;
@@ -21091,6 +21090,12 @@ body
         color 250ms ease-out;
     cursor: text;
     z-index: 1;
+}
+@media (width >= 25em) {
+    .link-card {
+        grid-template-columns: 1fr fit-content(0);
+        grid-template-columns: 1fr min-content;
+    }
 }
 .link-card__body,
 .link-card__description,
@@ -21307,13 +21312,15 @@ body
     --flow-margin-firm-end--large: var(--mrg-half-400, 0.46875rem);
 }
 
-.link-card > .link-card__body,
-.link-card > .link-card__date,
-.link-card > .link-card__footer,
-.link-card > .link-card__heading,
-.link-card > .link-card__hgroup,
-.link-card > .link-card__tag-list {
-    grid-column: 1;
+@media (width >= 25em) {
+    .link-card > .link-card__body,
+    .link-card > .link-card__date,
+    .link-card > .link-card__footer,
+    .link-card > .link-card__heading,
+    .link-card > .link-card__hgroup,
+    .link-card > .link-card__tag-list {
+        grid-column: 1;
+    }
 }
 .link-card .link-card__hgroup {
     align-content: start;
@@ -21334,12 +21341,14 @@ body
     grid-row: 1;
     margin-top: 0 !important;
 }
-.link-card > .link-card__heading:has(+ .link-card__link--icon:last-child),
-.link-card > .link-card__hgroup:has(+ .link-card__link--icon:last-child) {
-    grid-row: 1 / 7;
-    align-self: center;
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
+@media (width >= 25em) {
+    .link-card > .link-card__heading:has(+ .link-card__link--icon:last-child),
+    .link-card > .link-card__hgroup:has(+ .link-card__link--icon:last-child) {
+        grid-row: 1 / 7;
+        align-self: center;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
 }
 .link-card .link-card__tag-list {
     flex-direction: row;
@@ -21372,8 +21381,6 @@ body
     cursor: pointer;
 }
 .link-card .link-card__link--icon {
-    grid-column: 2;
-    grid-row: 1 / 7;
     --display: flex;
     display: flex;
     display: var(--display, flex);
@@ -21385,10 +21392,9 @@ body
     justify-items: center;
     align-content: center;
     align-items: center;
-    padding-left: 1.25rem;
-    padding-left: var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
-    height: 100%;
     width: auto;
+    margin-top: 1.25rem;
+    margin-top: var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
     cursor: pointer;
 }
 .link-card .link-card__link--icon .icon {
@@ -21406,6 +21412,19 @@ body
     bottom: 0;
     left: 0;
     z-index: -1;
+}
+@media (width >= 25em) {
+    .link-card .link-card__link--icon {
+        grid-column: 2;
+        grid-row: 1 / 7;
+        height: 100%;
+        margin-top: 0;
+        padding-left: 1.25rem;
+        padding-left: var(
+            --flow-margin-firm-start,
+            var(--mrg-firm-400, 1.25rem)
+        );
+    }
 }
 .link-card .link-card__heading .link-card__link {
     --display: inline;
@@ -21678,35 +21697,16 @@ body
 }
 
 .link-cards-container {
-    --display: grid;
-    display: grid;
-    display: var(--display, grid);
+    --display: flex;
+    display: flex;
+    display: var(--display, flex);
     position: relative;
-    justify-content: center;
-    justify-items: stretch;
-    align-content: start;
-    align-items: start;
-    grid-auto-rows: auto;
-    grid-auto-flow: row;
-    grid-auto-flow: row dense;
-    grid-gap: 0.78125rem 1.25rem;
-    grid-gap: var(--flow-margin, var(--mrg-soft-400, 0.78125rem))
-        var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
-    gap: 0.78125rem 1.25rem;
-    gap: var(--flow-margin, var(--mrg-soft-400, 0.78125rem))
-        var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
-    --grid-template-columns--page: repeat(auto-fit, minmax(16em, 1fr));
-    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
-    --grid-template-columns--page: repeat(
-        auto-fit,
-        minmax(calc(var(--width-content) / 2.25), 1fr)
-    );
-    grid-template-columns: repeat(auto-fit, minmax(calc(36rem / 2.25), 1fr));
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(calc(var(--width-content) / 2.25), 1fr)
-    );
-    grid-auto-rows: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    justify-content: start;
+    align-content: center;
+    align-items: stretch;
 }
 .link-cards-container > * {
     --grid-column: auto;
@@ -21809,6 +21809,42 @@ body
     ) !important;
 }
 
+@media (width >= 25em) {
+    .link-cards-container {
+        --display: grid;
+        display: grid;
+        display: var(--display, grid);
+        position: relative;
+        justify-content: center;
+        justify-items: stretch;
+        align-content: start;
+        align-items: start;
+        grid-auto-rows: auto;
+        grid-auto-flow: row;
+        grid-auto-flow: row dense;
+        grid-gap: 0.78125rem 1.25rem;
+        grid-gap: var(--flow-margin, var(--mrg-soft-400, 0.78125rem))
+            var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
+        gap: 0.78125rem 1.25rem;
+        gap: var(--flow-margin, var(--mrg-soft-400, 0.78125rem))
+            var(--flow-margin-firm-start, var(--mrg-firm-400, 1.25rem));
+        --grid-template-columns--page: repeat(auto-fit, minmax(16em, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+        --grid-template-columns--page: repeat(
+            auto-fit,
+            minmax(calc(var(--width-content) / 2.25), 1fr)
+        );
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(calc(36rem / 2.25), 1fr)
+        );
+        grid-template-columns: repeat(
+            auto-fit,
+            minmax(calc(var(--width-content) / 2.25), 1fr)
+        );
+        grid-auto-rows: auto;
+    }
+}
 .link-cards-container .link-card .link-card__heading,
 .link-cards-container .link-card .link-card__subheading {
     hyphens: auto;

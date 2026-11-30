@@ -177,6 +177,8 @@
     $selector_tagList: selector.append($selector_card, '__tag-list'),
     $selector_wrapper: selector.append($selector_card, '__wrapper'),
     //
+    $breakpoint_stacking: mobile,
+    //
     $multipleContentBlocks: false
 ) {
     @include utils.snippet-body-grid--base(
@@ -190,9 +192,7 @@
         $gap: false
     );
 
-    grid-template-columns: 1fr fit-content(0);
-    grid-template-columns: 1fr min-content;
-
+    grid-template-columns: 1fr;
     grid-auto-rows: auto;
 
     @if $marginBlock != false {
@@ -228,6 +228,15 @@
         @content (root);
     } @else {
         @content;
+    }
+
+    @include min-width($breakpoint_stacking) {
+        grid-template-columns: 1fr fit-content(0);
+        grid-template-columns: 1fr min-content;
+
+        @if $multipleContentBlocks {
+            @content (min-width-stacking);
+        }
     }
 
     /// CHILDREN ///
@@ -325,10 +334,16 @@
 
     // all column 1 children
     #{selector.nest('>', (#{$selector_body}, #{$selector_date}, #{$selector_footer}, #{$selector_heading}, #{$selector_hgroup}, #{$selector_tagList}))} {
-        grid-column: 1;
-
         @if $multipleContentBlocks {
             @content (column-1-children);
+        }
+
+        @include min-width($breakpoint_stacking) {
+            grid-column: 1;
+
+            @if $multipleContentBlocks {
+                @content (column-1-stacking--min-width-stacking);
+            }
         }
     }
 
@@ -371,16 +386,18 @@
             @content (direct-heading-or-hgroup);
         }
 
-        &:has(
-            #{selector.nest('+', selector.unify($selector_linkIcon, ':last-child'))}
-        ) {
-            grid-row: list.slash(1, $gridRow_max);
-            align-self: center;
-            margin-block-end: 0 !important;
-            padding-block-end: 0 !important;
+        @include min-width($breakpoint_stacking) {
+            &:has(
+                #{selector.nest('+', selector.unify($selector_linkIcon, ':last-child'))}
+            ) {
+                grid-row: list.slash(1, $gridRow_max);
+                align-self: center;
+                margin-block-end: 0 !important;
+                padding-block-end: 0 !important;
 
-            @if $multipleContentBlocks {
-                @content (direct-heading-or-hgroup--has-direct-sibling-last-child-icon-link);
+                @if $multipleContentBlocks {
+                    @content (direct-heading-or-hgroup--has-direct-sibling-last-child-icon-link);
+                }
             }
         }
     }
@@ -474,9 +491,6 @@
         }
     }
     #{$selector_linkIcon} {
-        grid-column: 2;
-        grid-row: list.slash(1, $gridRow_max);
-
         @include prop-display(flex);
         @include utils.snippet-body-grid--flex-container(
             $alignment: (
@@ -488,10 +502,9 @@
             $position: static #{'!important'}
         );
 
-        padding-inline-start: var-style(flow-margin-firm-start);
-
-        height: 100%;
         width: auto;
+
+        margin-block-start: var-style(flow-margin-firm-start);
 
         cursor: pointer;
 
@@ -520,6 +533,20 @@
             left: 0;
 
             z-index: -1;
+        }
+
+        @include min-width($breakpoint_stacking) {
+            grid-column: 2;
+            grid-row: list.slash(1, $gridRow_max);
+
+            height: 100%;
+
+            margin-block-start: 0;
+            padding-inline-start: var-style(flow-margin-firm-start);
+
+            @if $multipleContentBlocks {
+                @content (linkIcon--min-width-stacking);
+            }
         }
     }
 
@@ -709,33 +736,12 @@
     $selector_subheading: selector.append($selector_card, '__subheading'),
     $selector_tagList: selector.append($selector_card, '__tag-list'),
     //
+    $breakpoint_columns: mobile,
+    //
     $multipleContentBlocks: false
 ) {
-    @include utils.snippet-body-grid--base(
-        $gap: var-style(flow-margin) var-style(flow-margin-firm-start)
-    );
-
-    @if $gridColumnsValues == null {
-        $gridColumnsValues: (
-            repeat(
-                auto-fit,
-                minmax(
-                    math.round-to-pixel(
-                        math.div(math.add-unit(width-value(content), 1em), 2.25)
-                    ),
-                    1fr
-                )
-            ),
-            repeat(auto-fit, minmax(calc(do-var(width-content) / 2.25), 1fr))
-        );
-    }
-
-    @each $cols in $gridColumnsValues {
-        @include cx-prop(grid-template-columns--page, $cols);
-        grid-template-columns: $cols;
-    }
-
-    grid-auto-rows: auto;
+    @include prop-display(flex);
+    @include utils.snippet-body-grid--flex-container;
 
     @if $multipleContentBlocks {
         @content (root);
@@ -753,6 +759,44 @@
 
         @include first-child-no-top-margin;
         @include last-child-no-bottom-margin;
+    }
+
+    @include min-width($breakpoint_columns) {
+        @include utils.snippet-body-grid--base(
+            $gap: var-style(flow-margin) var-style(flow-margin-firm-start)
+        );
+
+        @if $gridColumnsValues == null {
+            $gridColumnsValues: (
+                repeat(
+                    auto-fit,
+                    minmax(
+                        math.round-to-pixel(
+                            math.div(
+                                math.add-unit(width-value(content), 1em),
+                                2.25
+                            )
+                        ),
+                        1fr
+                    )
+                ),
+                repeat(
+                    auto-fit,
+                    minmax(calc(do-var(width-content) / 2.25), 1fr)
+                )
+            );
+        }
+
+        @each $cols in $gridColumnsValues {
+            @include cx-prop(grid-template-columns--page, $cols);
+            grid-template-columns: $cols;
+        }
+
+        grid-auto-rows: auto;
+
+        @if $multipleContentBlocks {
+            @content (min-width-columns);
+        }
     }
 
     @if $multipleContentBlocks {
