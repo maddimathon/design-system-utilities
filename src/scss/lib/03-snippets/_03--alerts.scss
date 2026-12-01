@@ -221,6 +221,11 @@ $_textAndBackgroundKeys: map.get(tokens.$themesMeta, keys, textOrBackground);
             }
 
             &:first-child {
+                @include cx-prop(
+                    flow-margin-override-soft,
+                    var-mrg-half($_alert_paddingLevel),
+                    $allPrefixes: true
+                );
                 margin-block: var-mrg-half($_alert_paddingLevel);
 
                 @if $multipleContentBlocks {

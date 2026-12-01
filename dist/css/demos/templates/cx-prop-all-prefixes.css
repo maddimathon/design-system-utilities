@@ -7,7 +7,7 @@
  */
 /**
  * Design System Utilities - Template Demo - Custom Property Prefixes (with fallback)
- * @maddimathon/design-system-utilities/template@0.4.4
+ * @maddimathon/design-system-utilities/template@0.4.5-beta
  * 
  * This is a sample stylesheet with a custom property prefix and a fallback
  * prefix set in the config (i.e. — $customPropertyPrefix: "",
@@ -30993,6 +30993,14 @@ body {
 }
 .alert-block > .alert-block__icon:first-child,
 .alert-block > .alert-block__headline > .alert-block__icon:first-child {
+    --fallback-flow-margin-override-soft: var(
+        --mrg-half-300,
+        var(--fallback-mrg-half-300, 0.3125rem)
+    );
+    --flow-margin-override-soft: var(
+        --mrg-half-300,
+        var(--fallback-mrg-half-300, 0.3125rem)
+    );
     margin-block: var(--mrg-half-300, var(--fallback-mrg-half-300, 0.3125rem));
 }
 .alert-block > .alert-block__icon,

@@ -19,6 +19,11 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.4.5-beta** — 2026-12-01
+
+Fix to alert icon style iconsistencies in alignment.
+
+
 ## **0.4.4** — 2026-12-01
 
 ### Fixed

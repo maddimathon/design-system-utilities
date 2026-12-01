@@ -6,7 +6,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.4
+ * @maddimathon/design-system-utilities@0.4.5-beta
  * @license MIT
  */
 import type { CssColours } from '@maddimathon/utility-sass';

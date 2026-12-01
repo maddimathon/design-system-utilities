@@ -1,5 +1,5 @@
 ///
-/// @package @maddimathon/design-system-utilities@0.4.4
+/// @package @maddimathon/design-system-utilities@0.4.5-beta
 /// @since 0.1.0-alpha
 ///
 
@@ -241,6 +241,11 @@ $_textAndBackgroundKeys: map.get(tokens.$themesMeta, keys, textOrBackground);
             }
 
             &:first-child {
+                @include cx-prop(
+                    flow-margin-override-soft,
+                    var-mrg-half($_alert_paddingLevel),
+                    $allPrefixes: true
+                );
                 margin-block: var-mrg-half($_alert_paddingLevel);
 
                 @if $multipleContentBlocks {
