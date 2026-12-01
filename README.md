@@ -1,5 +1,5 @@
 <!--README_HEADER-->
-# Design System Utilities @ 0.4.4-draft
+# Design System Utilities @ 0.4.4
 <!--/README_HEADER-->
 
 <!--README_DESC-->

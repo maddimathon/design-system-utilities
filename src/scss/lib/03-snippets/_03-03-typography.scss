@@ -179,8 +179,8 @@ $_maxWidth_vw: 100vw - (gap-inline-value(layout, $returnAsNumber: true) * 2);
     $val_small: if($usePadding, var-pad-soft($small), var-mrg-soft($small));
     $val_large: if($usePadding, var-pad-soft($large), var-mrg-soft($large));
 
-    $var_small: do-var(flow-margin--small, $val_small);
-    $var_large: do-var(flow-margin--large, $val_large);
+    $var_small: do-var(flow-margin-small, $val_small);
+    $var_large: do-var(flow-margin-large, $val_large);
 
     $val_firm_start: if($usePadding, var-pad-firm($firmStart), var-mrg-firm($firmStart));
     $val_firm_end: if($usePadding, var-pad-half($firmEnd), var-mrg-half($firmEnd));
@@ -197,8 +197,8 @@ $_maxWidth_vw: 100vw - (gap-inline-value(layout, $returnAsNumber: true) * 2);
     );
 
     $var_firm_start: do-var(flow-margin-firm-start, $val_firm_start);
-    $var_firm_start_small: do-var(flow-margin-firm-start--small, $val_firm_start_small);
-    $var_firm_end_small: do-var(flow-margin-firm-end--small, $val_firm_end_small);
+    $var_firm_start_small: do-var(flow-margin-firm-start-small, $val_firm_start_small);
+    $var_firm_end_small: do-var(flow-margin-firm-end-small, $val_firm_end_small);
 
     $val_firm_start_large: if(
         $usePadding,
@@ -211,7 +211,7 @@ $_maxWidth_vw: 100vw - (gap-inline-value(layout, $returnAsNumber: true) * 2);
         var-mrg-half($firmEnd_large)
     );
 
-    $var_firm_start_large: do-var(flow-margin-firm-start--large, $val_firm_start_large);
+    $var_firm_start_large: do-var(flow-margin-firm-start-large, $val_firm_start_large);
 
     $val_buttonSpan_block: if(
         $buttonGapBlock,
@@ -276,17 +276,17 @@ $_maxWidth_vw: 100vw - (gap-inline-value(layout, $returnAsNumber: true) * 2);
     @include _set-flow-margins--selector-custom-props($selector_customProps) {
         @if $defineCustomProps {
             @include cx-prop(flow-margin, $val_default);
-            @include cx-prop(flow-margin--small, $val_small);
-            @include cx-prop(flow-margin--large, $val_large);
+            @include cx-prop(flow-margin-small, $val_small);
+            @include cx-prop(flow-margin-large, $val_large);
 
             @include cx-prop(flow-margin-firm-start, $val_firm_start);
             @include cx-prop(flow-margin-firm-end, $val_firm_end);
 
-            @include cx-prop(flow-margin-firm-start--small, $val_firm_start_small);
-            @include cx-prop(flow-margin-firm-end--small, $val_firm_end_small);
+            @include cx-prop(flow-margin-firm-start-small, $val_firm_start_small);
+            @include cx-prop(flow-margin-firm-end-small, $val_firm_end_small);
 
-            @include cx-prop(flow-margin-firm-start--large, $val_firm_start_large);
-            @include cx-prop(flow-margin-firm-end--large, $val_firm_end_large);
+            @include cx-prop(flow-margin-firm-start-large, $val_firm_start_large);
+            @include cx-prop(flow-margin-firm-end-large, $val_firm_end_large);
 
             @content;
         } @else {
@@ -352,7 +352,7 @@ $_maxWidth_vw: 100vw - (gap-inline-value(layout, $returnAsNumber: true) * 2);
         %margins-flow-firm-large {
             scroll-margin-top: $var_firm_start_large;
             margin-block: $var_firm_start_large
-                do-var(flow-margin-firm-end--large, $val_firm_end_large);
+                do-var(flow-margin-firm-end-large, $val_firm_end_large);
 
             @include _set-flow-margins--large-margin-direct-siblings(
                 $softStart: $var_large,

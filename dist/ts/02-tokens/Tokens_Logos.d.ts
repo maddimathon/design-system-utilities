@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.4-draft
+ * @maddimathon/design-system-utilities@0.4.4
  * @license MIT
  */
 import { SvgMaker } from '../01-utilities/SvgMaker.js';

@@ -7,7 +7,7 @@
  */
 /**
  * Design System Utilities - Template Demo - Custom Property Prefixes (with fallback)
- * @maddimathon/design-system-utilities/template@0.4.4-draft
+ * @maddimathon/design-system-utilities/template@0.4.4
  * 
  * This is a sample stylesheet with a custom property prefix and a fallback
  * prefix set in the config (i.e. — $customPropertyPrefix: "",
@@ -602,12 +602,12 @@
     inherits: true;
     initial-value: 0.46875rem;
 }
-@property --fallback-flow-margin-firm-end--large {
+@property --fallback-flow-margin-firm-end-large {
     syntax: "*";
     inherits: true;
     initial-value: 0.40625rem;
 }
-@property --fallback-flow-margin-firm-end--small {
+@property --fallback-flow-margin-firm-end-small {
     syntax: "*";
     inherits: true;
     initial-value: 0.3125rem;
@@ -617,17 +617,17 @@
     inherits: true;
     initial-value: 1.25rem;
 }
-@property --fallback-flow-margin-firm-start--large {
+@property --fallback-flow-margin-firm-start-large {
     syntax: "*";
     inherits: true;
     initial-value: 2.25rem;
 }
-@property --fallback-flow-margin-firm-start--small {
+@property --fallback-flow-margin-firm-start-small {
     syntax: "*";
     inherits: true;
     initial-value: 0.8125rem;
 }
-@property --fallback-flow-margin--large {
+@property --fallback-flow-margin-large {
     syntax: "*";
     inherits: true;
     initial-value: 1.84375rem;
@@ -644,7 +644,7 @@
     syntax: "<length-percentage> | <number>";
     inherits: false;
 }
-@property --fallback-flow-margin--small {
+@property --fallback-flow-margin-small {
     syntax: "*";
     inherits: true;
     initial-value: 0.5rem;
@@ -16980,9 +16980,9 @@ p {
 .margins-flow-small,
 li {
     margin-block: var(
-            --flow-margin--small,
+            --flow-margin-small,
             var(
-                --fallback-flow-margin--small,
+                --fallback-flow-margin-small,
                 var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
             )
         )
@@ -16995,16 +16995,16 @@ li {
 form,
 dt {
     scroll-margin-top: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
     margin-block: var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         )
@@ -17041,9 +17041,9 @@ dt + .margins-flow-small,
 form + li,
 dt + li {
     margin-block-start: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
@@ -17164,9 +17164,9 @@ dt + form.search-form,
 form + .margins-flow-firm-small,
 dt + .margins-flow-firm-small {
     margin-block-start: var(
-        --flow-margin-firm-start--large,
+        --flow-margin-firm-start-large,
         var(
-            --fallback-flow-margin-firm-start--large,
+            --fallback-flow-margin-firm-start-large,
             var(--mrg-firm-600, var(--fallback-mrg-firm-600, 2.25rem))
         )
     );
@@ -17312,16 +17312,16 @@ form.search-form {
         )
     );
     margin-block: var(
-            --flow-margin-firm-start--small,
+            --flow-margin-firm-start-small,
             var(
-                --fallback-flow-margin-firm-start--small,
+                --fallback-flow-margin-firm-start-small,
                 var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
             )
         )
         var(
-            --flow-margin-firm-end--small,
+            --flow-margin-firm-end-small,
             var(
-                --fallback-flow-margin-firm-end--small,
+                --fallback-flow-margin-firm-end-small,
                 var(--mrg-half-300, var(--fallback-mrg-half-300, 0.3125rem))
             )
         );
@@ -17331,23 +17331,23 @@ form.search-form {
 blockquote,
 table {
     scroll-margin-top: var(
-        --flow-margin-firm-start--large,
+        --flow-margin-firm-start-large,
         var(
-            --fallback-flow-margin-firm-start--large,
+            --fallback-flow-margin-firm-start-large,
             var(--mrg-firm-600, var(--fallback-mrg-firm-600, 2.25rem))
         )
     );
     margin-block: var(
-            --flow-margin-firm-start--large,
+            --flow-margin-firm-start-large,
             var(
-                --fallback-flow-margin-firm-start--large,
+                --fallback-flow-margin-firm-start-large,
                 var(--mrg-firm-600, var(--fallback-mrg-firm-600, 2.25rem))
             )
         )
         var(
-            --flow-margin-firm-end--large,
+            --flow-margin-firm-end-large,
             var(
-                --fallback-flow-margin-firm-end--large,
+                --fallback-flow-margin-firm-end-large,
                 var(--mrg-half-600, var(--fallback-mrg-half-600, 0.40625rem))
             )
         );
@@ -17371,9 +17371,9 @@ table + .margins-flow-small,
 blockquote + li,
 table + li {
     margin-block-start: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
@@ -17448,9 +17448,9 @@ table + form.search-form,
 blockquote + .margins-flow-firm-small,
 table + .margins-flow-firm-small {
     margin-block-start: var(
-        --flow-margin-firm-start--large,
+        --flow-margin-firm-start-large,
         var(
-            --fallback-flow-margin-firm-start--large,
+            --fallback-flow-margin-firm-start-large,
             var(--mrg-firm-600, var(--fallback-mrg-firm-600, 2.25rem))
         )
     );
@@ -17531,9 +17531,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-start-flow-margin-firm-small {
     margin-block-start: var(
-        --flow-margin-firm-start--small,
+        --flow-margin-firm-start-small,
         var(
-            --fallback-flow-margin-firm-start--small,
+            --fallback-flow-margin-firm-start-small,
             var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
         )
     ) !important;
@@ -17541,9 +17541,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-start-flow-margin-firm-large {
     margin-block-start: var(
-        --flow-margin-firm-start--large,
+        --flow-margin-firm-start-large,
         var(
-            --fallback-flow-margin-firm-start--large,
+            --fallback-flow-margin-firm-start-large,
             var(--mrg-firm-600, var(--fallback-mrg-firm-600, 2.25rem))
         )
     ) !important;
@@ -17561,9 +17561,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-start-flow-margin-half-small {
     margin-block-start: var(
-        --flow-margin-firm-end--small,
+        --flow-margin-firm-end-small,
         var(
-            --fallback-flow-margin-firm-end--small,
+            --fallback-flow-margin-firm-end-small,
             var(--mrg-half-300, var(--fallback-mrg-half-300, 0.3125rem))
         )
     ) !important;
@@ -17571,9 +17571,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-start-flow-margin-half-large {
     margin-block-start: var(
-        --flow-margin-firm-end--large,
+        --flow-margin-firm-end-large,
         var(
-            --fallback-flow-margin-firm-end--large,
+            --fallback-flow-margin-firm-end-large,
             var(--mrg-half-600, var(--fallback-mrg-half-600, 0.40625rem))
         )
     ) !important;
@@ -17591,9 +17591,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-end-flow-margin-firm-small {
     margin-block-end: var(
-        --flow-margin-firm-end--small,
+        --flow-margin-firm-end-small,
         var(
-            --fallback-flow-margin-firm-end--small,
+            --fallback-flow-margin-firm-end-small,
             var(--mrg-half-300, var(--fallback-mrg-half-300, 0.3125rem))
         )
     ) !important;
@@ -17601,9 +17601,9 @@ table + .margins-flow-firm-small {
 
 .margin-block-end-flow-margin-firm-large {
     margin-block-end: var(
-        --flow-margin-firm-end--large,
+        --flow-margin-firm-end-large,
         var(
-            --fallback-flow-margin-firm-end--large,
+            --fallback-flow-margin-firm-end-large,
             var(--mrg-half-600, var(--fallback-mrg-half-600, 0.40625rem))
         )
     ) !important;
@@ -18514,11 +18514,11 @@ blockquote > * {
         --mrg-soft-300,
         var(--fallback-mrg-soft-300, 0.5rem)
     );
-    --fallback-flow-margin--small: var(
+    --fallback-flow-margin-small: var(
         --mrg-soft-200,
         var(--fallback-mrg-soft-200, 0.3125rem)
     );
-    --fallback-flow-margin--large: var(
+    --fallback-flow-margin-large: var(
         --mrg-soft-500,
         var(--fallback-mrg-soft-500, 1.34375rem)
     );
@@ -18530,19 +18530,19 @@ blockquote > * {
         --mrg-half-300,
         var(--fallback-mrg-half-300, 0.3125rem)
     );
-    --fallback-flow-margin-firm-start--small: var(
+    --fallback-flow-margin-firm-start-small: var(
         --mrg-firm-200,
         var(--fallback-mrg-firm-200, 0.5rem)
     );
-    --fallback-flow-margin-firm-end--small: var(
+    --fallback-flow-margin-firm-end-small: var(
         --mrg-half-200,
         var(--fallback-mrg-half-200, 0.1875rem)
     );
-    --fallback-flow-margin-firm-start--large: var(
+    --fallback-flow-margin-firm-start-large: var(
         --mrg-firm-500,
         var(--fallback-mrg-firm-500, 1.6875rem)
     );
-    --fallback-flow-margin-firm-end--large: var(
+    --fallback-flow-margin-firm-end-large: var(
         --mrg-half-500,
         var(--fallback-mrg-half-500, 0.34375rem)
     );
@@ -19678,9 +19678,9 @@ h1,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19691,9 +19691,9 @@ h1,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19767,9 +19767,9 @@ h1,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19780,9 +19780,9 @@ h1,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19882,9 +19882,9 @@ h2,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19895,9 +19895,9 @@ h2,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19958,9 +19958,9 @@ h2,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -19971,9 +19971,9 @@ h2,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20076,9 +20076,9 @@ h3,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20089,9 +20089,9 @@ h3,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20152,9 +20152,9 @@ h3,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20165,9 +20165,9 @@ h3,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20270,9 +20270,9 @@ h4,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20283,9 +20283,9 @@ h4,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20346,9 +20346,9 @@ h4,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20359,9 +20359,9 @@ h4,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20464,9 +20464,9 @@ h5,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20477,9 +20477,9 @@ h5,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20540,9 +20540,9 @@ h5,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20553,9 +20553,9 @@ h5,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20658,9 +20658,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20671,9 +20671,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20734,9 +20734,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20747,9 +20747,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20849,9 +20849,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20862,9 +20862,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20925,9 +20925,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -20938,9 +20938,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21040,9 +21040,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21053,9 +21053,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21116,9 +21116,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21129,9 +21129,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21231,9 +21231,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21244,9 +21244,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21307,9 +21307,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21320,9 +21320,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21425,9 +21425,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21438,9 +21438,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21501,9 +21501,9 @@ h6,
     );
     scroll-margin-top: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21514,9 +21514,9 @@ h6,
     );
     margin-block-start: max(
         var(
-            --flow-margin--large,
+            --flow-margin-large,
             var(
-                --fallback-flow-margin--large,
+                --fallback-flow-margin-large,
                 var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
             )
         ),
@@ -21667,16 +21667,16 @@ h6.unstyled-heading,
 .unstyled-heading,
 .unstyled-heading__hgroup {
     scroll-margin-top: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
     margin-block-start: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
@@ -21723,16 +21723,16 @@ h6.unstyled-heading,
 
 .unstyled-heading:where([role="heading"]) {
     scroll-margin-top: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
     margin-block-start: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
@@ -22233,9 +22233,9 @@ fieldset legend samp {
 fieldset legend:first-child {
     margin-inline: calc(
         var(
-                --flow-margin--small,
+                --flow-margin-small,
                 var(
-                    --fallback-flow-margin--small,
+                    --fallback-flow-margin-small,
                     var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
                 )
             ) *
@@ -22243,16 +22243,16 @@ fieldset legend:first-child {
     );
     margin-block: 0
         var(
-            --flow-margin--small,
+            --flow-margin-small,
             var(
-                --fallback-flow-margin--small,
+                --fallback-flow-margin-small,
                 var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
             )
         );
     padding-inline: var(
-        --flow-margin--small,
+        --flow-margin-small,
         var(
-            --fallback-flow-margin--small,
+            --fallback-flow-margin-small,
             var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
         )
     );
@@ -23133,9 +23133,9 @@ label:has(> input:where([type="checkbox"], [type="radio"])) {
     justify-content: end;
     align-items: baseline;
     gap: var(
-        --flow-margin--small,
+        --flow-margin-small,
         var(
-            --fallback-flow-margin--small,
+            --fallback-flow-margin-small,
             var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
         )
     );
@@ -27368,9 +27368,9 @@ input::file-selector-button {
     user-select: text;
     margin-inline: 0
         var(
-            --flow-margin-firm-start--small,
+            --flow-margin-firm-start-small,
             var(
-                --fallback-flow-margin-firm-start--small,
+                --fallback-flow-margin-firm-start-small,
                 var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
             )
         );
@@ -28117,16 +28117,16 @@ table {
 th,
 td {
     padding-block: var(
-        --flow-margin--small,
+        --flow-margin-small,
         var(
-            --fallback-flow-margin--small,
+            --fallback-flow-margin-small,
             var(--mrg-soft-300, var(--fallback-mrg-soft-300, 0.5rem))
         )
     );
     padding-inline: var(
-        --flow-margin-firm-start--small,
+        --flow-margin-firm-start-small,
         var(
-            --fallback-flow-margin-firm-start--small,
+            --fallback-flow-margin-firm-start-small,
             var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
         )
     );
@@ -28265,16 +28265,16 @@ th {
     min-width: 6rem;
     --fallback-focus-ring-outline-offset: 0;
     scroll-margin-top: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
     margin-block-start: var(
-        --flow-margin--large,
+        --flow-margin-large,
         var(
-            --fallback-flow-margin--large,
+            --fallback-flow-margin-large,
             var(--mrg-soft-600, var(--fallback-mrg-soft-600, 1.84375rem))
         )
     );
@@ -30863,37 +30863,53 @@ body {
  * ======================================================================== */
 .alert-block > .alert-block__headline,
 .alert-block {
-    --fallback-grid-template-columns--alert-block: [icon]
-        minmax(max-content, auto) [content] 1fr;
-    grid-template-columns: var(
-        --grid-template-columns--alert-block,
-        var(
-            --fallback-grid-template-columns--alert-block,
-            [icon] minmax(max-content, auto) [content] 1fr
-        )
-    );
-    --fallback-display: grid;
-    --display: grid;
-    display: var(--fallback-display, grid);
+    --fallback-display: flex;
+    --display: flex;
+    display: var(--fallback-display, flex);
     position: relative;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
     justify-content: start;
-    justify-items: start;
-    align-content: start;
-    align-items: start;
-    grid-auto-rows: auto;
-    grid-auto-flow: row;
-    grid-auto-flow: row dense;
-    gap: var(--alert-gap-block, 0)
-        var(
-            --alert-gap-inline,
-            var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
-        );
+    align-content: center;
+    align-items: stretch;
 }
-.alert-block > .alert-block__headline > *,
-.alert-block > * {
-    --fallback-grid-column: content;
-    --grid-column: content;
-    grid-column: var(--fallback-grid-column, content);
+@media (width >= 25em) {
+    .alert-block > .alert-block__headline,
+    .alert-block {
+        --fallback-grid-template-columns--alert-block: [icon]
+            minmax(max-content, auto) [content] 1fr;
+        grid-template-columns: var(
+            --grid-template-columns--alert-block,
+            var(
+                --fallback-grid-template-columns--alert-block,
+                [icon] minmax(max-content, auto) [content] 1fr
+            )
+        );
+        grid-auto-rows: auto;
+        --fallback-display: grid;
+        --display: grid;
+        display: var(--fallback-display, grid);
+        position: relative;
+        justify-content: start;
+        justify-items: start;
+        align-content: start;
+        align-items: start;
+        grid-auto-rows: auto;
+        grid-auto-flow: row;
+        grid-auto-flow: row dense;
+        gap: var(--alert-gap-block, 0)
+            var(
+                --alert-gap-inline,
+                var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
+            );
+    }
+    .alert-block > .alert-block__headline > *,
+    .alert-block > * {
+        --fallback-grid-column: content;
+        --grid-column: content;
+        grid-column: var(--fallback-grid-column, content);
+    }
 }
 
 .alert-block {
@@ -30964,11 +30980,16 @@ body {
     --fallback-icon-size: var(--alert-icon-size, 1.25em);
     --icon-size: var(--alert-icon-size, 1.25em);
     --fallback-icon-size-large: var(--alert-icon-size-large, 2em);
-    --fallback-grid-column: icon;
-    --grid-column: icon;
-    grid-column: var(--fallback-grid-column, icon);
     margin-block: var(--mrg-half-300, var(--fallback-mrg-half-300, 0.3125rem));
     margin-inline: 0;
+}
+@media (width >= 25em) {
+    .alert-block > .alert-block__icon,
+    .alert-block > .alert-block__headline > .alert-block__icon {
+        --fallback-grid-column: icon;
+        --grid-column: icon;
+        grid-column: var(--fallback-grid-column, icon);
+    }
 }
 .alert-block > .alert-block__icon:first-child,
 .alert-block > .alert-block__headline > .alert-block__icon:first-child {
@@ -31852,9 +31873,11 @@ body {
     margin-block-end: var(--alert-heading-unstyled-margin-block-end, 0em);
 }
 
-.alert-block > .alert-block__headline {
-    grid-template-columns: subgrid;
-    grid-column: 1/-1;
+@media (width >= 25em) {
+    .alert-block > .alert-block__headline {
+        grid-column: 1/-1;
+        grid-template-columns: subgrid;
+    }
 }
 .content-width.alert-block,
 .page-width.alert-block,
@@ -32071,11 +32094,11 @@ body {
         --mrg-soft-300,
         var(--fallback-mrg-soft-300, 0.5rem)
     );
-    --fallback-flow-margin--small: var(
+    --fallback-flow-margin-small: var(
         --mrg-soft-200,
         var(--fallback-mrg-soft-200, 0.3125rem)
     );
-    --fallback-flow-margin--large: var(
+    --fallback-flow-margin-large: var(
         --mrg-soft-400,
         var(--fallback-mrg-soft-400, 0.78125rem)
     );
@@ -32087,19 +32110,19 @@ body {
         --mrg-half-300,
         var(--fallback-mrg-half-300, 0.3125rem)
     );
-    --fallback-flow-margin-firm-start--small: var(
+    --fallback-flow-margin-firm-start-small: var(
         --mrg-firm-200,
         var(--fallback-mrg-firm-200, 0.5rem)
     );
-    --fallback-flow-margin-firm-end--small: var(
+    --fallback-flow-margin-firm-end-small: var(
         --mrg-half-200,
         var(--fallback-mrg-half-200, 0.1875rem)
     );
-    --fallback-flow-margin-firm-start--large: var(
+    --fallback-flow-margin-firm-start-large: var(
         --mrg-firm-400,
         var(--fallback-mrg-firm-400, 1.25rem)
     );
-    --fallback-flow-margin-firm-end--large: var(
+    --fallback-flow-margin-firm-end-large: var(
         --mrg-half-400,
         var(--fallback-mrg-half-400, 0.46875rem)
     );
@@ -32388,9 +32411,9 @@ body {
 }
 .link-card__description + .link-card {
     margin-block-start: var(
-        --flow-margin-firm-start--small,
+        --flow-margin-firm-start-small,
         var(
-            --fallback-flow-margin-firm-start--small,
+            --fallback-flow-margin-firm-start-small,
             var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
         )
     );
@@ -32462,11 +32485,11 @@ body {
         --mrg-soft-300,
         var(--fallback-mrg-soft-300, 0.5rem)
     );
-    --fallback-flow-margin--small: var(
+    --fallback-flow-margin-small: var(
         --mrg-soft-200,
         var(--fallback-mrg-soft-200, 0.3125rem)
     );
-    --fallback-flow-margin--large: var(
+    --fallback-flow-margin-large: var(
         --mrg-soft-400,
         var(--fallback-mrg-soft-400, 0.78125rem)
     );
@@ -32478,19 +32501,19 @@ body {
         --mrg-half-300,
         var(--fallback-mrg-half-300, 0.3125rem)
     );
-    --fallback-flow-margin-firm-start--small: var(
+    --fallback-flow-margin-firm-start-small: var(
         --mrg-firm-200,
         var(--fallback-mrg-firm-200, 0.5rem)
     );
-    --fallback-flow-margin-firm-end--small: var(
+    --fallback-flow-margin-firm-end-small: var(
         --mrg-half-200,
         var(--fallback-mrg-half-200, 0.1875rem)
     );
-    --fallback-flow-margin-firm-start--large: var(
+    --fallback-flow-margin-firm-start-large: var(
         --mrg-firm-400,
         var(--fallback-mrg-firm-400, 1.25rem)
     );
-    --fallback-flow-margin-firm-end--large: var(
+    --fallback-flow-margin-firm-end-large: var(
         --mrg-half-400,
         var(--fallback-mrg-half-400, 0.46875rem)
     );
@@ -32594,10 +32617,10 @@ body {
     align-items: center;
     width: auto;
     margin-block-start: var(
-        --flow-margin-firm-start,
+        --flow-margin-firm-start-small,
         var(
-            --fallback-flow-margin-firm-start,
-            var(--mrg-firm-400, var(--fallback-mrg-firm-400, 1.25rem))
+            --fallback-flow-margin-firm-start-small,
+            var(--mrg-firm-300, var(--fallback-mrg-firm-300, 0.8125rem))
         )
     );
     cursor: pointer;

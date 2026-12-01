@@ -1,5 +1,5 @@
 ///
-/// @package @maddimathon/design-system-utilities@0.4.4-draft
+/// @package @maddimathon/design-system-utilities@0.4.4
 /// @since 0.1.0-alpha
 ///
 
@@ -170,6 +170,7 @@ $_textAndBackgroundKeys: map.get(tokens.$themesMeta, keys, textOrBackground);
 ///
 @mixin snippet-alert-block(
     $display: false,
+    $breakpoint_columns: 'mobile',
     $includeIcon: true,
     $includeHeadline: true,
     $includeHeadingColours: true,
@@ -224,13 +225,19 @@ $_textAndBackgroundKeys: map.get(tokens.$themesMeta, keys, textOrBackground);
             @include cx-prop(icon-size, var-style(alert-icon-size));
             @include cx-prop(icon-size-large, var-style(alert-icon-size-large));
 
-            @include prop-grid-column(icon);
-
             margin-block: var-mrg-half($_alert_paddingLevel);
             margin-inline: 0;
 
             @if $multipleContentBlocks {
                 @content (icon);
+            }
+
+            @include min-width($breakpoint_columns) {
+                @include prop-grid-column(icon);
+
+                @if $multipleContentBlocks {
+                    @content (icon--min-width-columns);
+                }
             }
 
             &:first-child {
@@ -391,6 +398,7 @@ $_mixin_alert_block: meta.get-mixin('snippet-alert-block');
 ///
 @mixin snippet-support-alert-blocks(
     $child_gridColumn: 'content',
+    $breakpoint_columns: 'mobile',
     $includeBackgrounds: true,
     $mixin_alert_block: null
 ) {
@@ -402,46 +410,73 @@ $_mixin_alert_block: meta.get-mixin('snippet-alert-block');
     );
 
     %_alert-grid {
-        $_templateCols: [icon] minmax(max-content, auto) [content] 1fr;
-
-        @include cx-prop(grid-template-columns--alert-block, $_templateCols);
-        grid-template-columns: do-var(
-            grid-template-columns--alert-block,
-            $_templateCols
-        );
-
-        @include utils.snippet-body-grid--base(
-            $autoFlow: row,
-            $alignment: (
-                justify-content: start,
-                justify-items: start,
-            ),
-            $gap: var-style(alert-gap-block) var-style(alert-gap-inline)
-        );
+        $gap: var-style(alert-gap-block) var-style(alert-gap-inline);
+        @include prop-display(flex);
+        @include utils.snippet-body-grid--flex-container;
 
         @content (alert-grid);
 
         > * {
-            @include prop-grid-column($child_gridColumn);
-
             @content (alert-grid--direct-child);
+        }
+
+        @include min-width($breakpoint_columns) {
+            $_templateCols: [icon] minmax(max-content, auto) [content] 1fr;
+
+            @include cx-prop(
+                grid-template-columns--alert-block,
+                $_templateCols
+            );
+            grid-template-columns: do-var(
+                grid-template-columns--alert-block,
+                $_templateCols
+            );
+
+            grid-auto-rows: auto;
+
+            @include utils.snippet-body-grid--base(
+                $autoFlow: row,
+                $alignment: (
+                    justify-content: start,
+                    justify-items: start,
+                ),
+                $gap: $gap
+            );
+
+            @content (alert-grid--min-width);
+
+            > * {
+                @include prop-grid-column($child_gridColumn);
+
+                @content (alert-grid--direct-child--min-width-columns);
+            }
         }
     }
 
     %alert {
         @extend %_alert-grid;
 
-        @include meta.apply($mixin_alert_block, $multipleContentBlocks: true)
+        @include meta.apply(
+                $mixin_alert_block,
+                $display: false,
+                $breakpoint_columns: $breakpoint_columns,
+                $multipleContentBlocks: true
+            )
             using ($location) {
             @content (if($location == root, 'alert-block', 'alert-block--#{$location}'));
         }
 
         > .alert-block__headline {
             @extend %_alert-grid;
-            grid-template-columns: subgrid;
-            grid-column: 1 / -1;
 
             @content (alert-block--headline-direct);
+
+            @include min-width($breakpoint_columns) {
+                grid-column: 1 / -1;
+                grid-template-columns: subgrid;
+
+                @content (alert-block--headline-direct--min-width-columns);
+            }
         }
 
         &.content-width,

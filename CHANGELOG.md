@@ -19,6 +19,14 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.4.4** — 2026-12-01
+
+### Fixed
+- Fix to $typography_breakpoint_hyphens token
+- Fix to link card stacking on mobile screens
+- Fixed alert block display on very narrow screens
+
+
 ## **0.4.3** — 2026-11-28
 
 ### Misc. Breaking

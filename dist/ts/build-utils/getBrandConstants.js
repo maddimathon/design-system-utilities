@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.4-draft
+ * @maddimathon/design-system-utilities@0.4.4
  * @license MIT
  */
 import { isObjectEmpty, slugify, toTitleCase, } from '@maddimathon/utility-typescript';

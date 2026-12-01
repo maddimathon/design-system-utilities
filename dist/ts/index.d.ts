@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.4-draft
+ * @maddimathon/design-system-utilities@0.4.4
  * @license MIT
  */
 export type * from './01-utilities/@types.d.ts';
