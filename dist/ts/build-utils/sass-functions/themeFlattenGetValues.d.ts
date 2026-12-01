@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5-beta
+ * @maddimathon/design-system-utilities@0.4.5
  * @license MIT
  */
 import * as sass from "sass-embedded";

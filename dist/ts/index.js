@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5-beta
+ * @maddimathon/design-system-utilities@0.4.5
  * @license MIT
  */
 export * from './01-utilities/ColourUtilities.js';
