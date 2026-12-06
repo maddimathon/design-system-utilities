@@ -1,13 +1,13 @@
 @charset "UTF-8";
 /*!
  * This stylesheet includes css generated using 
- * @maddimathon/utility-sass@0.3.3
+ * @maddimathon/utility-sass@0.3.4
  * 
  * https://maddimathon.github.io/utility-sass
  */
 /**
  * Design System Utilities - Template Demo - Custom Property Prefixes (with fallback)
- * @maddimathon/design-system-utilities/template@0.4.5
+ * @maddimathon/design-system-utilities/template@0.4.6-draft
  * 
  * This is a sample stylesheet with a custom property prefix and a fallback
  * prefix set in the config (i.e. — $customPropertyPrefix: "",
@@ -682,7 +682,7 @@
 @property --fallback-icon-font-top {
     syntax: "<number>";
     inherits: true;
-    initial-value: 0.1875em;
+    initial-value: 0.15625em;
 }
 @property --fallback-icon-inline-buffer-end--font-multiplier {
     syntax: "<number>";
@@ -1040,7 +1040,7 @@
 /* #endregion Tokens - Stroke Relative */
 /* #region Tokens - Style */
 :root {
-    --fallback-icon-font-top: 0.1875em;
+    --fallback-icon-font-top: 0.15625em;
     --fallback-icon-inline-buffer: 0.25em;
     --fallback-icon-inline-buffer-end: 0.125;
     --fallback-icon-inline-buffer-start: 1;
@@ -16263,8 +16263,8 @@ a.skip-link[href] {
         0
     ) !important;
     --icon-inline-buffer-end: var(--button-icon-buffer-end, 0);
-    --fallback-icon-font-top: var(--button-icon-font-top, 0.1875em) !important;
-    --icon-font-top: var(--button-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--button-icon-font-top, 0.15625em) !important;
+    --icon-font-top: var(--button-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --button-icon-pseudo-top,
         -0.0625em
@@ -16951,8 +16951,9 @@ a.skip-link[href]:has(
     grid-column: 1/-1;
     grid-column: page-start/page-end;
     list-style: none;
-    margin: 0;
-    padding: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
 }
 .skip-link-list li {
     margin: 0;
@@ -17838,8 +17839,8 @@ a[href] {
         0.125
     ) !important;
     --icon-inline-buffer-end: var(--link-icon-buffer-end, 0.125);
-    --fallback-icon-font-top: var(--link-icon-font-top, 0.1875em) !important;
-    --icon-font-top: var(--link-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--link-icon-font-top, 0.15625em) !important;
+    --icon-font-top: var(--link-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --link-icon-pseudo-top,
         -0.0625em
@@ -18243,7 +18244,7 @@ a[aria-disabled="true"][href]::before {
     --display: inline-block;
     display: var(--fallback-display, inline-block);
     position: relative;
-    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.1875em));
+    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.15625em));
     font-size: var(
         --icon-size-font,
         var(--fallback-icon-size-font, 1em)
@@ -19258,8 +19259,8 @@ hgroup .h10 {
     --icon-inline-buffer-start: 1;
     --fallback-icon-inline-buffer-end: 0.125;
     --icon-inline-buffer-end: 0.125;
-    --fallback-icon-font-top: 0.1875em;
-    --icon-font-top: 0.1875em;
+    --fallback-icon-font-top: 0.15625em;
+    --icon-font-top: 0.15625em;
     --fallback-icon-pseudo-top: -0.0625em;
     --icon-pseudo-top: -0.0625em;
     --fallback-icon-size-font: 1em;
@@ -19390,8 +19391,8 @@ h6,
     --icon-inline-buffer-start: 1;
     --fallback-icon-inline-buffer-end: 0.125;
     --icon-inline-buffer-end: 0.125;
-    --fallback-icon-font-top: 0.1875em;
-    --icon-font-top: 0.1875em;
+    --fallback-icon-font-top: 0.15625em;
+    --icon-font-top: 0.15625em;
     --fallback-icon-pseudo-top: -0.0625em;
     --icon-pseudo-top: -0.0625em;
     --fallback-icon-size-font: 1em;
@@ -19559,8 +19560,8 @@ hgroup :where([role="heading"][aria-level="10"]) {
     --icon-inline-buffer-start: 1;
     --fallback-icon-inline-buffer-end: 0.125;
     --icon-inline-buffer-end: 0.125;
-    --fallback-icon-font-top: 0.1875em;
-    --icon-font-top: 0.1875em;
+    --fallback-icon-font-top: 0.15625em;
+    --icon-font-top: 0.15625em;
     --fallback-icon-pseudo-top: -0.0625em;
     --icon-pseudo-top: -0.0625em;
     --fallback-icon-size-font: 1em;
@@ -22197,8 +22198,8 @@ fieldset legend a[href] {
         0.125
     );
     --icon-inline-buffer-end: var(--heading-unstyled-icon-buffer-end, 0.125);
-    --fallback-icon-font-top: var(--heading-unstyled-icon-font-top, 0.1875em);
-    --icon-font-top: var(--heading-unstyled-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--heading-unstyled-icon-font-top, 0.15625em);
+    --icon-font-top: var(--heading-unstyled-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --heading-unstyled-icon-pseudo-top,
         -0.0625em
@@ -23251,8 +23252,8 @@ a[href].button-grey {
         0
     ) !important;
     --icon-inline-buffer-end: var(--button-icon-buffer-end, 0);
-    --fallback-icon-font-top: var(--button-icon-font-top, 0.1875em) !important;
-    --icon-font-top: var(--button-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--button-icon-font-top, 0.15625em) !important;
+    --icon-font-top: var(--button-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --button-icon-pseudo-top,
         -0.0625em
@@ -23347,7 +23348,7 @@ input[type="submit"]::before {
     --display: inline-block;
     display: var(--fallback-display, inline-block);
     position: relative;
-    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.1875em));
+    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.15625em));
     margin-inline-end: 0;
     margin-inline-end: calc(
         var(--icon-inline-buffer, var(--fallback-icon-inline-buffer, 0.25em)) *
@@ -27297,8 +27298,8 @@ input::file-selector-button {
         0
     ) !important;
     --icon-inline-buffer-end: var(--button-icon-buffer-end, 0);
-    --fallback-icon-font-top: var(--button-icon-font-top, 0.1875em) !important;
-    --icon-font-top: var(--button-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--button-icon-font-top, 0.15625em) !important;
+    --icon-font-top: var(--button-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --button-icon-pseudo-top,
         -0.0625em
@@ -28327,8 +28328,8 @@ th a[href] {
         0.125
     );
     --icon-inline-buffer-end: var(--heading-unstyled-icon-buffer-end, 0.125);
-    --fallback-icon-font-top: var(--heading-unstyled-icon-font-top, 0.1875em);
-    --icon-font-top: var(--heading-unstyled-icon-font-top, 0.1875em);
+    --fallback-icon-font-top: var(--heading-unstyled-icon-font-top, 0.15625em);
+    --icon-font-top: var(--heading-unstyled-icon-font-top, 0.15625em);
     --fallback-icon-pseudo-top: var(
         --heading-unstyled-icon-pseudo-top,
         -0.0625em
@@ -29000,7 +29001,7 @@ body {
 
 .font-family-icons {
     position: relative;
-    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.1875em));
+    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.15625em));
     font-size: var(
         --icon-size-font,
         var(--fallback-icon-size-font, 1em)
@@ -29257,6 +29258,8 @@ body {
     display: var(--fallback-display, block);
     margin: 0;
     padding: 0;
+    height: 100%;
+    width: auto;
     fill: currentColor;
 }
 
@@ -30207,7 +30210,7 @@ body {
     --display: inline-block;
     display: var(--fallback-display, inline-block);
     position: relative;
-    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.1875em));
+    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.15625em));
     margin-inline-start: 0;
     margin-inline-start: calc(
         var(--icon-inline-buffer, var(--fallback-icon-inline-buffer, 0.25em)) *
@@ -30355,7 +30358,7 @@ body {
     --display: inline-block;
     display: var(--fallback-display, inline-block);
     position: relative;
-    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.1875em));
+    top: var(--icon-font-top, var(--fallback-icon-font-top, 0.15625em));
     margin-inline-end: 0;
     margin-inline-end: calc(
         var(--icon-inline-buffer, var(--fallback-icon-inline-buffer, 0.25em)) *
@@ -31632,7 +31635,7 @@ body {
 .alert-block > .alert-block__headline.h1 > .alert-block__icon + *,
 .alert-block > h1.alert-block__headline > .alert-block__icon + *,
 .alert-block > .alert-block__headline.page-title > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-1-margin-block-start, 0em);
+    margin-block-start: var(--alert-heading-1-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-1-margin-block-end, 0em);
 }
 
@@ -31644,7 +31647,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="1"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-1-margin-block-start, 0em);
+    margin-block-start: var(--alert-heading-1-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-1-margin-block-end, 0em);
 }
 
@@ -31655,7 +31658,7 @@ body {
 }
 .alert-block > .alert-block__headline.h2 > .alert-block__icon + *,
 .alert-block > h2.alert-block__headline > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-2-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-2-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-2-margin-block-end, 0em);
 }
 
@@ -31667,7 +31670,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="2"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-2-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-2-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-2-margin-block-end, 0em);
 }
 
@@ -31701,7 +31704,7 @@ body {
 }
 .alert-block > .alert-block__headline.h4 > .alert-block__icon + *,
 .alert-block > h4.alert-block__headline > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-4-margin-block-start, 0.09375em);
+    margin-block-start: var(--alert-heading-4-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-4-margin-block-end, 0em);
 }
 
@@ -31713,7 +31716,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="4"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-4-margin-block-start, 0.09375em);
+    margin-block-start: var(--alert-heading-4-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-4-margin-block-end, 0em);
 }
 
@@ -31747,7 +31750,7 @@ body {
 }
 .alert-block > .alert-block__headline.h6 > .alert-block__icon + *,
 .alert-block > h6.alert-block__headline > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-6-margin-block-start, 0.0625em);
+    margin-block-start: var(--alert-heading-6-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-6-margin-block-end, 0em);
 }
 
@@ -31759,7 +31762,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="6"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-6-margin-block-start, 0.0625em);
+    margin-block-start: var(--alert-heading-6-margin-block-start, 0.125em);
     margin-block-end: var(--alert-heading-6-margin-block-end, 0em);
 }
 
@@ -31768,7 +31771,7 @@ body {
     color: var(--theme-heading-7, var(--fallback-theme-heading-7, CanvasText));
 }
 .alert-block > .alert-block__headline.h7 > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-7-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-7-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-7-margin-block-end, 0em);
 }
 
@@ -31780,7 +31783,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="7"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-7-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-7-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-7-margin-block-end, 0em);
 }
 
@@ -31789,7 +31792,7 @@ body {
     color: var(--theme-heading-8, var(--fallback-theme-heading-8, CanvasText));
 }
 .alert-block > .alert-block__headline.h8 > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-8-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-8-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-8-margin-block-end, 0em);
 }
 
@@ -31801,7 +31804,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="8"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-8-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-8-margin-block-start, 0.0625em);
     margin-block-end: var(--alert-heading-8-margin-block-end, 0em);
 }
 
@@ -31810,7 +31813,7 @@ body {
     color: var(--theme-heading-9, var(--fallback-theme-heading-9, CanvasText));
 }
 .alert-block > .alert-block__headline.h9 > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-9-margin-block-start, 0em);
+    margin-block-start: var(--alert-heading-9-margin-block-start, 0.09375em);
     margin-block-end: var(--alert-heading-9-margin-block-end, 0em);
 }
 
@@ -31822,7 +31825,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="9"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-9-margin-block-start, 0em);
+    margin-block-start: var(--alert-heading-9-margin-block-start, 0.09375em);
     margin-block-end: var(--alert-heading-9-margin-block-end, 0em);
 }
 
@@ -31834,7 +31837,7 @@ body {
     );
 }
 .alert-block > .alert-block__headline.h10 > .alert-block__icon + * {
-    margin-block-start: var(--alert-heading-10-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-10-margin-block-start, 0.09375em);
     margin-block-end: var(--alert-heading-10-margin-block-end, 0em);
 }
 
@@ -31849,7 +31852,7 @@ body {
     > .alert-block__headline:where([role="heading"][aria-level="10"])
     > .alert-block__icon
     + * {
-    margin-block-start: var(--alert-heading-10-margin-block-start, 0.03125em);
+    margin-block-start: var(--alert-heading-10-margin-block-start, 0.09375em);
     margin-block-end: var(--alert-heading-10-margin-block-end, 0em);
 }
 
@@ -31862,7 +31865,7 @@ body {
     + * {
     margin-block-start: var(
         --alert-heading-unstyled-margin-block-start,
-        0.1875em
+        0.09375em
     );
     margin-block-end: var(--alert-heading-unstyled-margin-block-end, 0em);
 }
@@ -31876,7 +31879,7 @@ body {
     + * {
     margin-block-start: var(
         --alert-heading-unstyled-margin-block-start,
-        0.1875em
+        0.09375em
     );
     margin-block-end: var(--alert-heading-unstyled-margin-block-end, 0em);
 }

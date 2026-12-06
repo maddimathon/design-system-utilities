@@ -4,10 +4,9 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
-import type { RunnerOptions } from 'fantasticon';
 import type { WholeTokenLevel, TokenTypes } from './@types.js';
 import { ColourUtilities } from '../01-utilities/ColourUtilities.js';
 import { AbstractTokens } from './abstract/AbstractTokens.js';
@@ -150,7 +149,7 @@ export declare namespace Tokens {
         /**
          * Input path.
          */
-        buildIconFont: false | RunnerOptions;
+        buildIconFont: false | Tokens_Icons.IconFont.RunnerOptions;
         extraColourLevels: readonly T_ExtraColourLevels[];
         iconFontName: string;
         /**

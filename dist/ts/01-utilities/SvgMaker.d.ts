@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
 import type { Classify } from '@maddimathon/utility-typescript/types';
@@ -34,8 +34,22 @@ export declare class SvgMaker<T_Slug extends string = string, T_Metadata extends
      * @since 0.1.0-beta
      */
     readonly meta: T_Metadata;
-    constructor(data: SvgMaker.Data<T_Slug, T_Metadata>, svgAttrs?: string[]);
-    svgAttrString(attrs?: string[]): string;
+    /**
+     * @since 0.4.6-draft
+     */
+    protected readonly opts: Omit<SvgMaker.Opts, 'viewBox'>;
+    /**
+     * @since 0.4.6-draft
+     */
+    protected readonly viewBox: SvgMaker.Opts['viewBox'];
+    constructor(data: SvgMaker.Data<T_Slug, T_Metadata>, svgAttrs?: string[], opts?: Partial<SvgMaker.Opts>);
+    /**
+     * @since 0.4.6-draft — Added optional opts param.
+     */
+    svgAttrString(attrs?: string[], { definiteSize, sizes: includeSizes, }?: Partial<{
+        definiteSize: boolean;
+        sizes: boolean;
+    }>): string;
     svgCssEmbedded(): string;
     svgFile(): string;
     svgInlineHidden(): string;
@@ -49,6 +63,24 @@ export declare class SvgMaker<T_Slug extends string = string, T_Metadata extends
  * @since 0.1.0-alpha
  */
 export declare namespace SvgMaker {
+    /**
+     * Additional options for this SVG & its output.
+     *
+     * @since 0.4.6-draft
+     */
+    interface Opts {
+        /**
+         * Whether to output the markup with a definite size.
+         */
+        definiteSize: boolean;
+        /**
+         * Use a different height and width for the viewBox SVG attribute.
+         */
+        viewBox: {
+            height: number;
+            width: number;
+        };
+    }
     /**
      * @since 0.1.0-alpha
      */
@@ -111,11 +143,15 @@ export declare namespace SvgMaker {
          * HTML-compliant SVG for an icon labelled for screen-readers.
          */
         svgInlineLabelled: string;
+        /**
+         * @since 0.4.6-draft
+         */
+        viewBox: SvgMaker.Opts['viewBox'];
     };
     /**
      * @since 0.1.0-beta
      */
-    type ScssVars<T_Slug extends string = string, T_Metadata extends any = any> = Omit<JsonReturn<T_Slug, T_Metadata>, "ariaLabel" | "aspectRatio" | "innerSVG" | "svgAttrString" | "svgFile" | "svgCssEmbedded" | "svgInlineHidden" | "svgInlineLabelled"> & {
+    type ScssVars<T_Slug extends string = string, T_Metadata extends any = any> = Omit<JsonReturn<T_Slug, T_Metadata>, "ariaLabel" | "aspectRatio" | "innerSVG" | "svgAttrString" | "svgFile" | "svgCssEmbedded" | "svgInlineHidden" | "svgInlineLabelled" | "viewBox"> & {
         aspectRatio: number | `${number} / ${number}`;
         embedded: string;
     };

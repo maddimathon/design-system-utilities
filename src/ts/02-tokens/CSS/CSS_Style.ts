@@ -215,7 +215,7 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
 
                 margin: {
                     block: {
-                        start: 0.1875,
+                        start: 0.09375,
                         end: 0,
                     },
                 },
@@ -236,30 +236,30 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
             }
 
             if ( num >= 1 ) {
-                style.margin.block.start = 0;
+                style.margin.block.start = 0.125;
             }
 
-            if ( num >= 2 ) {
-                style.margin.block.start = 0.03125;
-            }
+            // if ( num >= 2 ) {
+            // }
 
             if ( num >= 3 ) {
                 style.margin.block.start = 0.0625;
             }
 
             if ( num >= 4 ) {
-                style.margin.block.start = 0.09375;
-            }
-
-            // if ( num >= 5 ) {
-            // }
-
-            if ( num >= 6 ) {
                 style.margin.block.start = 0.0625;
             }
 
+            if ( num >= 5 ) {
+                style.margin.block.start = 0.09375;
+            }
+
+            if ( num >= 6 ) {
+                style.margin.block.start = 0.125;
+            }
+
             if ( num >= 7 ) {
-                style.margin.block.start = 0.03125;
+                style.margin.block.start = 0.0625;
                 style[ 'background-color' ] = 'background-secondary';
             }
 
@@ -267,13 +267,12 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
             // }
 
             if ( num >= 9 ) {
-                style.margin.block.start = 0;
+                style.margin.block.start = 0.09375;
                 style[ 'background-color' ] = 'background-grey';
             }
 
-            if ( num >= 10 ) {
-                style.margin.block.start = 0.03125;
-            }
+            // if ( num >= 10 ) {
+            // }
 
             return {
                 'background-color': partial.heading?.[ num ]?.[ 'background-color' ] ?? style[ 'background-color' ],
@@ -852,7 +851,7 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
                 color: 'ui',
 
                 font: {
-                    top: '0.1875em',
+                    top: '0.15625em',
                 },
 
                 inline: {

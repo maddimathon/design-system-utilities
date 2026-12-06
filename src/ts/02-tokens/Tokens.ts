@@ -8,8 +8,6 @@
  * @license MIT
  */
 
-import type { RunnerOptions } from 'fantasticon';
-
 import type { Classify } from '@maddimathon/utility-typescript/types';
 
 import { arrayUnique, mergeArgs, objectMap, slugify } from '@maddimathon/utility-typescript';
@@ -522,7 +520,7 @@ export namespace Tokens {
         /**
          * Input path.
          */
-        buildIconFont: false | RunnerOptions;
+        buildIconFont: false | Tokens_Icons.IconFont.RunnerOptions;
 
         extraColourLevels: readonly T_ExtraColourLevels[];
         iconFontName: string;

@@ -4,13 +4,13 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
-import { type RunnerOptions } from 'fantasticon';
+import type { RequiredPartially } from '@maddimathon/utility-typescript/types';
 import { AbstractStage } from '@maddimathon/build-utilities';
 import type { Tokens } from '../02-tokens/Tokens.js';
-import type { RequiredPartially } from '@maddimathon/utility-typescript/types';
+import type { Tokens_Icons } from '../02-tokens/Tokens_Icons.js';
 /**
  * Take a token object and write its relevant files and assets to their output directories.
  *
@@ -24,10 +24,16 @@ export declare function buildTokens(stage: AbstractStage<any, any>, tokens: Toke
  */
 export declare namespace buildTokens {
     /**
+     * @since 0.4.6-draft
+     */
+    type IconFontArgs = Partial<Tokens_Icons.IconFont.RunnerOptions> & {
+        formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;
+    };
+    /**
      * @since 0.1.0-beta
      */
     type Args = {
-        iconFont: Partial<RunnerOptions>;
+        iconFont: Partial<IconFontArgs>;
     };
     /**
      * @since 0.1.0-beta
@@ -84,7 +90,7 @@ export declare namespace buildTokens {
     /**
      * @since 0.1.0-beta
      */
-    function buildIconFontArgs(stage: AbstractStage<any, any>, level: number, paths: buildTokens.Paths, args: RequiredPartially<Partial<RunnerOptions>, 'name'>): Promise<false | RunnerOptions>;
+    function buildIconFontArgs(stage: AbstractStage<any, any>, level: number, paths: buildTokens.Paths, args: RequiredPartially<IconFontArgs, 'name'>): Promise<Tokens.Config['buildIconFont']>;
     /**
      * @since 0.1.0-beta
      */

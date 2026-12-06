@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
 /**
@@ -57,7 +57,15 @@ export class SvgMaker {
      * @since 0.1.0-beta
      */
     meta;
-    constructor(data, svgAttrs = []) {
+    /**
+     * @since 0.4.6-draft
+     */
+    opts;
+    /**
+     * @since 0.4.6-draft
+     */
+    viewBox;
+    constructor(data, svgAttrs = [], opts = {}) {
         this.svgAttrs = svgAttrs;
         this.slug = data.slug;
         this.label = data.label;
@@ -65,14 +73,28 @@ export class SvgMaker {
         this.height = data.height;
         this.width = data.width;
         this.innerSVG = data.innerSVG;
-        this.aspectRatio = SvgMaker.simplifyRatio(this.width, this.height);
+        this.opts = {
+            definiteSize: opts.definiteSize ?? false,
+        };
+        this.viewBox = opts.viewBox ?? {
+            height: this.height,
+            width: this.width,
+        };
+        this.aspectRatio = SvgMaker.simplifyRatio(this.viewBox.width, this.viewBox.height);
         this.meta = data.meta;
     }
-    svgAttrString(attrs = []) {
+    /**
+     * @since 0.4.6-draft — Added optional opts param.
+     */
+    svgAttrString(attrs = [], { definiteSize = this.opts.definiteSize, sizes: includeSizes = true, } = {}) {
+        const lines = [
+            `viewBox="0 0 ${this.viewBox.width} ${this.viewBox.height}"`
+        ];
+        if (includeSizes) {
+            lines.push(definiteSize ? `width="${this.width}"` : `width="100%"`, definiteSize ? `height="${this.height}"` : `height="100%"`);
+        }
         return [
-            `viewBox="0 0 ${this.width} ${this.height}"`,
-            `width="100%"`,
-            `height="100%"`,
+            ...lines,
             'version="1.1"',
             'xmlns="http://www.w3.org/2000/svg"',
             'xml:space="preserve"',
@@ -81,7 +103,7 @@ export class SvgMaker {
         ].join(' ');
     }
     svgCssEmbedded() {
-        return `<svg ${this.svgAttrString()}>${this.innerSVG}</svg>`.replace(/\s*\n+\s*/g, '');
+        return `<svg ${this.svgAttrString([], { sizes: false })}>${this.innerSVG}</svg>`.replace(/\s*\n+\s*/g, '');
     }
     svgFile() {
         return [
@@ -89,7 +111,7 @@ export class SvgMaker {
             '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">',
             `<svg ${this.svgAttrString([
                 `title="${this.ariaLabel}"`,
-            ])}>${this.innerSVG}</svg>`,
+            ], { definiteSize: false })}>${this.innerSVG}</svg>`,
         ].join('\n');
     }
     svgInlineHidden() {
@@ -112,6 +134,7 @@ export class SvgMaker {
             ariaLabel: this.ariaLabel,
             height: this.height,
             width: this.width,
+            viewBox: this.viewBox,
             aspectRatio: this.aspectRatio,
             innerSVG: this.innerSVG,
             svgFile: this.svgFile(),

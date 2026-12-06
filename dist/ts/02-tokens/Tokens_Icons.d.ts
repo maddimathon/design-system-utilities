@@ -4,10 +4,10 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
-import type { RunnerOptions } from 'fantasticon';
+import type { RunnerOptions as FantasticonRunnerOptions } from 'fantasticon';
 import { FontAssetType, OtherAssetType } from 'fantasticon';
 import { SvgMaker } from '../01-utilities/SvgMaker.js';
 import { AbstractTokens } from './abstract/AbstractTokens.js';
@@ -152,10 +152,10 @@ export declare class Tokens_Icons<T_ExtraIconNames extends string> extends Abstr
     /**
      * @since 0.1.0-beta
      */
-    toIconFont({ formatOptionsDefault, ...args }: Omit<RunnerOptions, 'name'> & {
-        formatOptionsDefault?: NonNullable<RunnerOptions['formatOptions']>[keyof NonNullable<RunnerOptions['formatOptions']>];
+    toIconFont({ formatOptionsDefault, ...args }: Omit<Tokens_Icons.IconFont.RunnerOptions, 'name'> & {
+        formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;
     }): Promise<{
-        options: RunnerOptions;
+        options: FantasticonRunnerOptions;
         writeResults: {
             content: string | Buffer;
             writePath: string;
@@ -266,6 +266,31 @@ export declare namespace Tokens_Icons {
     } & {
         [I in T_ExtraIconNames]: Local_SvgMaker.ScssVars<I, T_ExtraIconNames>;
     };
+    /**
+     * @since 0.4.6-draft
+     */
+    export namespace IconFont {
+        /**
+         * @since 0.4.6-draft
+         */
+        type RunnerOptions = FantasticonRunnerOptions;
+        /**
+         * @since 0.4.6-draft
+         */
+        type FormatOptions = {
+            [K in keyof NonNullable<FantasticonRunnerOptions['formatOptions']>]-?: Partial<NonNullable<NonNullable<FantasticonRunnerOptions['formatOptions']>[K]>>;
+        } & {
+            svg: Partial<{
+                descent: number;
+                fontHeight: number;
+                normalize: boolean;
+            }>;
+        };
+        /**
+         * @since 0.4.6-draft
+         */
+        type DefaultFormatOptions = Partial<Pick<FormatOptions['svg'], 'centerHorizontally' | 'centerVertically' | 'descent' | 'fixedWidth' | 'fontHeight' | 'fontStyle' | 'fontWeight' | 'normalize' | 'preserveAspectRatio'>>;
+    }
     /**
      * @since 0.1.0-beta
      */

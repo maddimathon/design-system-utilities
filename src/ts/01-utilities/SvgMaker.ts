@@ -84,9 +84,20 @@ export class SvgMaker<
      */
     public readonly meta: T_Metadata;
 
+    /**
+     * @since ___PKG_VERSION___
+     */
+    protected readonly opts: Omit<SvgMaker.Opts, 'viewBox'>;
+
+    /**
+     * @since ___PKG_VERSION___
+     */
+    protected readonly viewBox: SvgMaker.Opts[ 'viewBox' ];
+
     public constructor (
         data: SvgMaker.Data<T_Slug, T_Metadata>,
         protected readonly svgAttrs: string[] = [],
+        opts: Partial<SvgMaker.Opts> = {},
     ) {
         this.slug = data.slug;
         this.label = data.label;
@@ -95,16 +106,45 @@ export class SvgMaker<
         this.width = data.width;
         this.innerSVG = data.innerSVG;
 
-        this.aspectRatio = SvgMaker.simplifyRatio( this.width, this.height );
+        this.opts = {
+            definiteSize: opts.definiteSize ?? false,
+        };
+
+        this.viewBox = opts.viewBox ?? {
+            height: this.height,
+            width: this.width,
+        };
+
+        this.aspectRatio = SvgMaker.simplifyRatio( this.viewBox.width, this.viewBox.height );
         this.meta = data.meta as T_Metadata;
     }
 
-    public svgAttrString( attrs: string[] = [] ): string {
-        return [
-            `viewBox="0 0 ${ this.width } ${ this.height }"`,
+    /**
+     * @since ___PKG_VERSION___ — Added optional opts param.
+     */
+    public svgAttrString(
+        attrs: string[] = [],
+        {
+            definiteSize = this.opts.definiteSize,
+            sizes: includeSizes = true,
+        }: Partial<{
+            definiteSize: boolean;
+            sizes: boolean;
+        }> = {},
+    ): string {
+        const lines: string[] = [
+            `viewBox="0 0 ${ this.viewBox.width } ${ this.viewBox.height }"`
+        ];
 
-            `width="100%"`,
-            `height="100%"`,
+        if ( includeSizes ) {
+            lines.push(
+                definiteSize ? `width="${ this.width }"` : `width="100%"`,
+                definiteSize ? `height="${ this.height }"` : `height="100%"`,
+            );
+        }
+
+        return [
+            ...lines,
 
             'version="1.1"',
             'xmlns="http://www.w3.org/2000/svg"',
@@ -116,7 +156,7 @@ export class SvgMaker<
     }
 
     public svgCssEmbedded(): string {
-        return `<svg ${ this.svgAttrString() }>${ this.innerSVG }</svg>`.replace( /\s*\n+\s*/g, '' );
+        return `<svg ${ this.svgAttrString( [], { sizes: false } ) }>${ this.innerSVG }</svg>`.replace( /\s*\n+\s*/g, '' );
     }
 
     public svgFile(): string {
@@ -124,25 +164,32 @@ export class SvgMaker<
             '<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
             '<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">',
 
-            `<svg ${ this.svgAttrString( [
-                `title="${ this.ariaLabel }"`,
-            ] ) }>${ this.innerSVG }</svg>`,
+            `<svg ${ this.svgAttrString(
+                [
+                    `title="${ this.ariaLabel }"`,
+                ],
+                { definiteSize: false },
+            ) }>${ this.innerSVG }</svg>`,
         ].join( '\n' );
     }
 
     public svgInlineHidden() {
-        return `<svg ${ this.svgAttrString( [
-            `aria-hidden="true"`,
-            `focusable="false"`,
-        ] ) }>${ this.innerSVG }</svg>`;
+        return `<svg ${ this.svgAttrString(
+            [
+                `aria-hidden="true"`,
+                `focusable="false"`,
+            ],
+        ) }>${ this.innerSVG }</svg>`;
     }
 
     public svgInlineLabelled() {
-        return `<svg ${ this.svgAttrString( [
-            `aria-label="${ this.ariaLabel }"`,
-            'focusable="false"',
-            'role="img"',
-        ] ) }><title>${ this.ariaLabel }</title>${ this.innerSVG }</svg>`;
+        return `<svg ${ this.svgAttrString(
+            [
+                `aria-label="${ this.ariaLabel }"`,
+                'focusable="false"',
+                'role="img"',
+            ],
+        ) }><title>${ this.ariaLabel }</title>${ this.innerSVG }</svg>`;
     }
 
     public toJSON(): SvgMaker.JsonReturn<T_Slug, T_Metadata> {
@@ -154,6 +201,7 @@ export class SvgMaker<
 
             height: this.height,
             width: this.width,
+            viewBox: this.viewBox,
             aspectRatio: this.aspectRatio,
 
             innerSVG: this.innerSVG,
@@ -194,6 +242,27 @@ export class SvgMaker<
  * @since 0.1.0-alpha
  */
 export namespace SvgMaker {
+
+    /**
+     * Additional options for this SVG & its output.
+     * 
+     * @since ___PKG_VERSION___
+     */
+    export interface Opts {
+
+        /**
+         * Whether to output the markup with a definite size.
+         */
+        definiteSize: boolean;
+
+        /**
+         * Use a different height and width for the viewBox SVG attribute.
+         */
+        viewBox: {
+            height: number;
+            width: number;
+        };
+    }
 
     /**
      * @since 0.1.0-alpha
@@ -276,6 +345,11 @@ export namespace SvgMaker {
          * HTML-compliant SVG for an icon labelled for screen-readers.
          */
         svgInlineLabelled: string;
+
+        /**
+         * @since ___PKG_VERSION___
+         */
+        viewBox: SvgMaker.Opts[ 'viewBox' ];
     };
 
     /**
@@ -286,7 +360,7 @@ export namespace SvgMaker {
         T_Metadata extends any = any,
     > = Omit<
         JsonReturn<T_Slug, T_Metadata>,
-        "ariaLabel" | "aspectRatio" | "innerSVG" | "svgAttrString" | "svgFile" | "svgCssEmbedded" | "svgInlineHidden" | "svgInlineLabelled"
+        "ariaLabel" | "aspectRatio" | "innerSVG" | "svgAttrString" | "svgFile" | "svgCssEmbedded" | "svgInlineHidden" | "svgInlineLabelled" | "viewBox"
     > & {
         aspectRatio: number | `${ number } / ${ number }`;
         embedded: string;

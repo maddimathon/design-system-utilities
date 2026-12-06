@@ -4,13 +4,12 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
 import { FontAssetType, generateFonts, OtherAssetType, } from 'fantasticon';
 import Immutable from 'immutable';
 import { deleteUndefinedProps, mergeArgs, objectMap, objectMapAsync, slugify, } from '@maddimathon/utility-typescript';
-import { objectGenerator } from '../01-utilities/objectGenerator.js';
 import { objectKeySort_Tokens } from '../01-utilities/objectKeySort_Tokens.js';
 import { objectKeySortAsync_Tokens } from '../01-utilities/objectKeySortAsync_Tokens.js';
 import { SvgMaker } from '../01-utilities/SvgMaker.js';
@@ -842,7 +841,9 @@ export class Tokens_Icons extends AbstractTokens {
         data.meta.codepoint = data.meta?.codepoint ?? codepointCounter.newCodepoint();
         return new SvgMaker(data, [
             'fill="currentColor"',
-        ]);
+        ], {
+            definiteSize: true,
+        });
     }
     /**
      * @since 0.1.0-beta
@@ -924,28 +925,25 @@ export class Tokens_Icons extends AbstractTokens {
             FontAssetType.WOFF2,
         ];
         const name = slugify(this.fontName);
-        formatOptionsDefault = {
-            // centerHorizontally: false,
-            // centerVertically: false,
-            // descent: 0,
-            // fontStyle: 'normal',
-            normalize: false,
-            preserveAspectRatio: true,
+        const _formatDefaults = {
             ...formatOptionsDefault,
+            // centerHorizontally: formatOptionsDefault?.centerHorizontally ?? false,
+            // centerVertically: formatOptionsDefault?.centerVertically ?? false,
+            // descent: formatOptionsDefault?.descent ?? 0,
+            // fixedWidth: formatOptionsDefault?.fixedWidth ?? false,
+            // fontHeight: formatOptionsDefault?.fontHeight ?? 24,
+            // fontStyle: formatOptionsDefault?.fontStyle ?? 'normal',
+            fontWeight: formatOptionsDefault?.fontWeight ?? 400,
+            normalize: formatOptionsDefault?.normalize ?? false,
+            preserveAspectRatio: formatOptionsDefault?.preserveAspectRatio ?? true,
         };
-        const formatOptions = mergeArgs(objectGenerator(fontTypes, (type) => {
-            switch (type) {
-                case 'svg':
-                    return {
-                        ...args,
-                    };
-                default:
-                    return {
-                        ...args,
-                        fontWeight: '400',
-                    };
-            }
-        }), args.formatOptions, true);
+        const formatOptions = mergeArgs({
+            json: {},
+            svg: _formatDefaults,
+            ts: {},
+            ttf: {},
+            woff: {},
+        }, args.formatOptions, true);
         return generateFonts({
             codepoints: this.getCodepoints(),
             ...args,

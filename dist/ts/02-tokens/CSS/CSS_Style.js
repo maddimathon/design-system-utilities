@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
 import { deleteUndefinedProps, mergeArgs, mergeArgsAsync, } from '@maddimathon/utility-typescript';
@@ -144,7 +144,7 @@ export class Tokens_CSS_Style extends AbstractTokens {
                 'background-color': 'background-primary',
                 margin: {
                     block: {
-                        start: 0.1875,
+                        start: 0.09375,
                         end: 0,
                     },
                 },
@@ -162,35 +162,34 @@ export class Tokens_CSS_Style extends AbstractTokens {
                 };
             }
             if (num >= 1) {
-                style.margin.block.start = 0;
+                style.margin.block.start = 0.125;
             }
-            if (num >= 2) {
-                style.margin.block.start = 0.03125;
-            }
+            // if ( num >= 2 ) {
+            // }
             if (num >= 3) {
                 style.margin.block.start = 0.0625;
             }
             if (num >= 4) {
-                style.margin.block.start = 0.09375;
-            }
-            // if ( num >= 5 ) {
-            // }
-            if (num >= 6) {
                 style.margin.block.start = 0.0625;
             }
+            if (num >= 5) {
+                style.margin.block.start = 0.09375;
+            }
+            if (num >= 6) {
+                style.margin.block.start = 0.125;
+            }
             if (num >= 7) {
-                style.margin.block.start = 0.03125;
+                style.margin.block.start = 0.0625;
                 style['background-color'] = 'background-secondary';
             }
             // if ( num >= 8 ) {
             // }
             if (num >= 9) {
-                style.margin.block.start = 0;
+                style.margin.block.start = 0.09375;
                 style['background-color'] = 'background-grey';
             }
-            if (num >= 10) {
-                style.margin.block.start = 0.03125;
-            }
+            // if ( num >= 10 ) {
+            // }
             return {
                 'background-color': partial.heading?.[num]?.['background-color'] ?? style['background-color'],
                 margin: {
@@ -590,7 +589,7 @@ export class Tokens_CSS_Style extends AbstractTokens {
         return mergeArgs({
             color: 'ui',
             font: {
-                top: '0.1875em',
+                top: '0.15625em',
             },
             inline: {
                 buffer: {

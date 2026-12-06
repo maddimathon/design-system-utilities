@@ -4,12 +4,12 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.5
+ * @maddimathon/design-system-utilities@0.4.6-draft
  * @license MIT
  */
 import { FontAssetType } from 'fantasticon';
 import {} from '@maddimathon/utility-typescript';
-import { AbstractStage, } from '@maddimathon/build-utilities';
+import { AbstractStage } from '@maddimathon/build-utilities';
 import { objectGenerator } from '../01-utilities/objectGenerator.js';
 /**
  * Take a token object and write its relevant files and assets to their output directories.
@@ -130,9 +130,7 @@ export async function buildTokens(stage, tokens, level, paths, args = {}) {
                 const filePath = stage.fs.pathResolve(dirPath, `icons.${fontType}`);
                 stage.fs.mkdir(dirPath);
                 return filePath;
-            }
-            // ( fontType ) => NodePath.resolve( args.outputDir, `icon-font.${ fontType }` )
-            ),
+            }),
         };
         stage.fs.mkdir(fullArgs.outputDir);
         return fullArgs;

@@ -8,17 +8,18 @@
  * @license MIT
  */
 
-import { FontAssetType, type RunnerOptions } from 'fantasticon';
+import { FontAssetType } from 'fantasticon';
+
+import type { RequiredPartially } from '@maddimathon/utility-typescript/types';
 
 import { } from '@maddimathon/utility-typescript';
 
-import {
-    AbstractStage,
-} from '@maddimathon/build-utilities';
+import { AbstractStage } from '@maddimathon/build-utilities';
 
+import type { Tokens_Icons } from '../02-tokens/Tokens_Icons.js';
 import type { Tokens } from '../02-tokens/Tokens.js';
+
 import { objectGenerator } from '../01-utilities/objectGenerator.js';
-import type { RequiredPartially } from '@maddimathon/utility-typescript/types';
 
 /**
  * Take a token object and write its relevant files and assets to their output directories.
@@ -146,10 +147,17 @@ export async function buildTokens(
 export namespace buildTokens {
 
     /**
+     * @since ___PKG_VERSION___
+     */
+    export type IconFontArgs = Partial<Tokens_Icons.IconFont.RunnerOptions> & {
+        formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;
+    };
+
+    /**
      * @since 0.1.0-beta
      */
     export type Args = {
-        iconFont: Partial<RunnerOptions>;
+        iconFont: Partial<IconFontArgs>;
     };
 
     /**
@@ -251,8 +259,8 @@ export namespace buildTokens {
         stage: AbstractStage<any, any>,
         level: number,
         paths: buildTokens.Paths,
-        args: RequiredPartially<Partial<RunnerOptions>, 'name'>,
-    ): Promise<false | RunnerOptions> {
+        args: RequiredPartially<IconFontArgs, 'name'>,
+    ): Promise<Tokens.Config[ 'buildIconFont' ]> {
         // returns
         if (
             !paths?.assets
@@ -276,7 +284,7 @@ export namespace buildTokens {
             ],
 
             ...args,
-        } satisfies RunnerOptions;
+        };
 
         fullArgs.pathOptions = {
             ...fullArgs.pathOptions,
@@ -296,7 +304,6 @@ export namespace buildTokens {
 
                     return filePath;
                 }
-                // ( fontType ) => NodePath.resolve( args.outputDir, `icon-font.${ fontType }` )
             ),
         };
 

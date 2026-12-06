@@ -9,7 +9,7 @@
  */
 
 import type {
-    RunnerOptions,
+    RunnerOptions as FantasticonRunnerOptions,
 } from 'fantasticon';
 
 import {
@@ -30,7 +30,6 @@ import {
     slugify,
 } from '@maddimathon/utility-typescript';
 
-import { objectGenerator } from '../01-utilities/objectGenerator.js';
 import { objectKeySort_Tokens } from '../01-utilities/objectKeySort_Tokens.js';
 import { objectKeySortAsync_Tokens } from '../01-utilities/objectKeySortAsync_Tokens.js';
 import { SvgMaker } from '../01-utilities/SvgMaker.js';
@@ -1194,6 +1193,9 @@ export class Tokens_Icons<
             [
                 'fill="currentColor"',
             ],
+            {
+                definiteSize: true,
+            },
         ) as _EntryMapperReturn;
     }
 
@@ -1338,16 +1340,17 @@ export class Tokens_Icons<
         return this.#getCodepoints;
     }
 
+
     /**
      * @since 0.1.0-beta
      */
     public async toIconFont( {
         formatOptionsDefault,
         ...args
-    }: Omit<RunnerOptions, 'name'> & {
-        formatOptionsDefault?: NonNullable<RunnerOptions[ 'formatOptions' ]>[ keyof NonNullable<RunnerOptions[ 'formatOptions' ]> ];
+    }: Omit<Tokens_Icons.IconFont.RunnerOptions, 'name'> & {
+        formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;
     } ): Promise<{
-        options: RunnerOptions;
+        options: FantasticonRunnerOptions;
         writeResults: {
             content: string | Buffer;
             writePath: string;
@@ -1377,35 +1380,31 @@ export class Tokens_Icons<
 
         const name = slugify( this.fontName );
 
-        type _FormatOpts = NonNullable<RunnerOptions[ 'formatOptions' ]>;
-
-        formatOptionsDefault = {
-            // centerHorizontally: false,
-            // centerVertically: false,
-            // descent: 0,
-            // fontStyle: 'normal',
-            normalize: false,
-            preserveAspectRatio: true,
+        const _formatDefaults = {
             ...formatOptionsDefault,
-        } satisfies _FormatOpts[ keyof _FormatOpts ];
+
+            // centerHorizontally: formatOptionsDefault?.centerHorizontally ?? false,
+            // centerVertically: formatOptionsDefault?.centerVertically ?? false,
+            // descent: formatOptionsDefault?.descent ?? 0,
+            // fixedWidth: formatOptionsDefault?.fixedWidth ?? false,
+            // fontHeight: formatOptionsDefault?.fontHeight ?? 24,
+            // fontStyle: formatOptionsDefault?.fontStyle ?? 'normal',
+            fontWeight: formatOptionsDefault?.fontWeight ?? 400,
+
+            normalize: formatOptionsDefault?.normalize ?? false,
+            preserveAspectRatio: formatOptionsDefault?.preserveAspectRatio ?? true,
+        } as const satisfies Tokens_Icons.IconFont.DefaultFormatOptions;
 
         const formatOptions = mergeArgs(
-            objectGenerator( fontTypes, ( type ) => {
+            {
+                json: {},
 
-                switch ( type ) {
+                svg: _formatDefaults as unknown as NonNullable<NonNullable<FantasticonRunnerOptions[ 'formatOptions' ]>[ 'svg' ]>,
 
-                    case 'svg':
-                        return {
-                            ...args,
-                        } satisfies Partial<NonNullable<RunnerOptions[ 'formatOptions' ]>[ 'svg' ]>;
-
-                    default:
-                        return {
-                            ...args,
-                            fontWeight: '400',
-                        } satisfies _FormatOpts[ Exclude<keyof _FormatOpts, 'svg'> ];
-                }
-            } ) satisfies RunnerOptions[ 'formatOptions' ],
+                ts: {},
+                ttf: {},
+                woff: {},
+            } satisfies FantasticonRunnerOptions[ 'formatOptions' ],
             args.formatOptions,
             true,
         );
@@ -1664,6 +1663,38 @@ export namespace Tokens_Icons {
     } & {
         [ I in T_ExtraIconNames ]: Local_SvgMaker.ScssVars<I, T_ExtraIconNames>;
     };
+
+    /**
+     * @since ___PKG_VERSION___
+     */
+    export namespace IconFont {
+
+        /**
+         * @since ___PKG_VERSION___
+         */
+        export type RunnerOptions = FantasticonRunnerOptions;
+
+        /**
+         * @since ___PKG_VERSION___
+         */
+        export type FormatOptions = {
+            [ K in keyof NonNullable<FantasticonRunnerOptions[ 'formatOptions' ]> ]-?: Partial<NonNullable<NonNullable<FantasticonRunnerOptions[ 'formatOptions' ]>[ K ]>>
+        } & {
+            svg: Partial<{
+                descent: number;
+                fontHeight: number;
+                normalize: boolean;
+            }>;
+        };
+
+        /**
+         * @since ___PKG_VERSION___
+         */
+        export type DefaultFormatOptions = Partial<Pick<
+            FormatOptions[ 'svg' ],
+            'centerHorizontally' | 'centerVertically' | 'descent' | 'fixedWidth' | 'fontHeight' | 'fontStyle' | 'fontWeight' | 'normalize' | 'preserveAspectRatio'
+        >>;
+    }
 
     /**
      * @since 0.1.0-beta
