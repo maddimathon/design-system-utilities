@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import { deleteUndefinedProps, mergeArgs, mergeArgsAsync, } from '@maddimathon/utility-typescript';
@@ -96,7 +96,7 @@ export class Tokens_CSS_Style extends AbstractTokens {
             })),
             Tokens_CSS_Style.widgetStyle(partial.widget),
         ]).then(async ([[alert, icon], heading, widget]) => {
-            const [button, flowMargin, input, linkCard, subheading, toggle, backdrop,] = await Promise.all([
+            const [button, flowMargin, input, link, linkCard, subheading, toggle, backdrop,] = await Promise.all([
                 Tokens_CSS_Style.buttonStyle(icon, partial.button),
                 Tokens_CSS_Style.flowMargins({
                     $: '400',
@@ -108,6 +108,21 @@ export class Tokens_CSS_Style extends AbstractTokens {
                     },
                 }, partial?.['flow-margin']),
                 Tokens_CSS_Style.inputStyle(partial.input),
+                mergeArgsAsync({
+                    focus: {
+                        offset: '200',
+                    },
+                    icon: {
+                        buffer: icon.inline.buffer,
+                        font: icon.font,
+                        pseudo: icon.pseudo,
+                        'vertical-align': icon['vertical-align'],
+                    },
+                    underline: {
+                        offset: '600',
+                        thickness: '100',
+                    },
+                }, partial.link, true),
                 Tokens_CSS_Style.linkCardStyle(alert, partial['link-card']),
                 objectGeneratorAsync([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'unstyled'], async (hdg) => Tokens_CSS_Style.subheadingStyle(hdg, heading, partial.subheading?.[hdg])),
                 Tokens_CSS_Style.toggleStyle(heading, icon, widget, partial.toggle),
@@ -125,6 +140,7 @@ export class Tokens_CSS_Style extends AbstractTokens {
                 icon,
                 input,
                 label: mergeArgs(defaults.label, partial.label, true),
+                link,
                 'link-card': linkCard,
                 logo: mergeArgs(defaults.logo, partial.logo, true),
                 selection: mergeArgs(defaults.selection, partial.selection, true),

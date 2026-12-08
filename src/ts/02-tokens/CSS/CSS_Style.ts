@@ -143,6 +143,7 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
                     button,
                     flowMargin,
                     input,
+                    link,
                     linkCard,
                     subheading,
                     toggle,
@@ -164,6 +165,22 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
                     ),
 
                     Tokens_CSS_Style.inputStyle<T_Params>( partial.input ),
+
+                    mergeArgsAsync( {
+                        focus: {
+                            offset: '200' satisfies AnyTokenLevel as AnyTokenLevel,
+                        },
+                        icon: {
+                            buffer: icon.inline.buffer,
+                            font: icon.font,
+                            pseudo: icon.pseudo,
+                            'vertical-align': icon[ 'vertical-align' ],
+                        },
+                        underline: {
+                            offset: '600' satisfies AnyTokenLevel as AnyTokenLevel,
+                            thickness: '100' satisfies AnyTokenLevel as AnyTokenLevel,
+                        },
+                    } satisfies Tokens_CSS_Style.Data<T_Params>[ 'link' ], partial.link, true ),
 
                     Tokens_CSS_Style.linkCardStyle<T_Params>( alert, partial[ 'link-card' ] ),
 
@@ -188,6 +205,7 @@ export class Tokens_CSS_Style<T_Params extends TokenTypes.Style.TypeParams> exte
                     icon,
                     input,
                     label: mergeArgs( defaults.label, partial.label, true ),
+                    link,
                     'link-card': linkCard,
                     logo: mergeArgs( defaults.logo, partial.logo, true ),
                     selection: mergeArgs( defaults.selection, partial.selection, true ),
@@ -1545,7 +1563,7 @@ export namespace Tokens_CSS_Style {
      */
     export type ButtonStyles_Inline = Omit<ButtonStyles, 'border' | 'display' | 'flow-margin' | 'margin'> & {
         border: Omit<ButtonStyles[ 'border' ], 'width'>;
-        'vertical-align': string;
+        'vertical-align': TokenTypes.Css.VerticalAlign;
     };
 
     /**
@@ -1733,7 +1751,7 @@ export namespace Tokens_CSS_Style {
             [ K in T_Params[ 'iconSizes' ] ]: TokenTypes.Css.Number.Em;
         };
 
-        'vertical-align': string;
+        'vertical-align': TokenTypes.Css.VerticalAlign;
     };
 
     /**
@@ -2150,6 +2168,22 @@ export namespace Tokens_CSS_Style {
         };
 
         /**
+         * @since 0.4.6
+         */
+        link: {
+            focus: {
+                offset: AnyTokenLevel;
+            };
+
+            icon: Omit<IconStyles_Spacing, 'embedded' | 'size'>;
+
+            underline: {
+                offset: AnyTokenLevel;
+                thickness: AnyTokenLevel;
+            };
+        };
+
+        /**
          * @since 0.3.0
          */
         'link-card': LinkCardStyles;
@@ -2288,6 +2322,11 @@ export namespace Tokens_CSS_Style {
          * @since 0.1.0-beta
          */
         label?: RecursivePartial<Data<T_Params>[ 'label' ]>;
+
+        /**
+         * @since 0.4.6
+         */
+        link?: RecursivePartial<Data<T_Params>[ 'link' ]>;
 
         /**
          * @since 0.3.0

@@ -19,6 +19,18 @@ and this project adheres to
 <!--CHANGELOG_NEW-->
 
 
+## **0.4.6** — 2026-12-07
+
+### Added
+- Added link style tokens
+
+### Changed
+- Added definite size to icon SVG output
+
+### Fixed
+- Updated to utility-astro@0.3.5
+
+
 ## **0.4.5** — 2026-12-01
 
 Upgrading to full release.
@@ -26,7 +38,7 @@ Upgrading to full release.
 
 ## **0.4.5-beta** — 2026-12-01
 
-Fix to alert icon style iconsistencies in alignment.
+Fix to alert icon style inconsistencies in alignment.
 
 
 ## **0.4.4** — 2026-12-01

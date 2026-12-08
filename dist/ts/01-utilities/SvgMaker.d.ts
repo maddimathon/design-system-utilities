@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import type { Classify } from '@maddimathon/utility-typescript/types';
@@ -35,16 +35,16 @@ export declare class SvgMaker<T_Slug extends string = string, T_Metadata extends
      */
     readonly meta: T_Metadata;
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     protected readonly opts: Omit<SvgMaker.Opts, 'viewBox'>;
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     protected readonly viewBox: SvgMaker.Opts['viewBox'];
     constructor(data: SvgMaker.Data<T_Slug, T_Metadata>, svgAttrs?: string[], opts?: Partial<SvgMaker.Opts>);
     /**
-     * @since 0.4.6-draft — Added optional opts param.
+     * @since 0.4.6 — Added optional opts param.
      */
     svgAttrString(attrs?: string[], { definiteSize, sizes: includeSizes, }?: Partial<{
         definiteSize: boolean;
@@ -66,7 +66,7 @@ export declare namespace SvgMaker {
     /**
      * Additional options for this SVG & its output.
      *
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     interface Opts {
         /**
@@ -144,7 +144,7 @@ export declare namespace SvgMaker {
          */
         svgInlineLabelled: string;
         /**
-         * @since 0.4.6-draft
+         * @since 0.4.6
          */
         viewBox: SvgMaker.Opts['viewBox'];
     };

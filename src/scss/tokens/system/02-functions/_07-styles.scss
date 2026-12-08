@@ -242,6 +242,7 @@ $_flowMargin_fallbackValues: tokens-get-flow-margin-properties(
     $isHr: string.index($slug, hr-) == 1;
     $isIconStyle: string.match($slug, '^(button-(inline-)?)?icon-') != null;
     $isInputStyle: string.index($slug, input-) == 1;
+    $isLinkStyle: string.match($slug, '^link-(?!card-)') != null;
     $isLinkCardStyle: string.index($slug, link-card-) == 1;
     $isLogoStyle: string.index($slug, logo-) == 1;
     $isSubheadingStyle: string.index($slug, subheading-) == 1;
@@ -270,6 +271,7 @@ $_flowMargin_fallbackValues: tokens-get-flow-margin-properties(
         $isInputStyle or
         $isHeadingStyle or
         $isHr or
+        $isLinkStyle or
         $isLinkCardStyle or
         $isLogoStyle or
         $isSubheadingStyle or
@@ -342,6 +344,12 @@ $_flowMargin_fallbackValues: tokens-get-flow-margin-properties(
             } @else {
                 $isPadding: true;
             }
+        }
+
+        // STROKE RELATIVE
+        // prettier-ignore
+        @else if string.index($slug, -underline-offset) == ($_slugLength - 16) or string.index($slug, -underline-thickness) == ($_slugLength - 19) {
+            $isStrokeRelative: true;
         }
 
         // focus offset (stroke or border depending on type)

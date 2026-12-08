@@ -147,7 +147,7 @@ export async function buildTokens(
 export namespace buildTokens {
 
     /**
-     * @since ___PKG_VERSION___
+     * @since 0.4.6
      */
     export type IconFontArgs = Partial<Tokens_Icons.IconFont.RunnerOptions> & {
         formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;

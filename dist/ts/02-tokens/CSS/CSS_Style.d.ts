@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import type { RecursivePartial } from '@maddimathon/utility-typescript/types';
@@ -301,7 +301,7 @@ export declare namespace Tokens_CSS_Style {
      */
     type ButtonStyles_Inline = Omit<ButtonStyles, 'border' | 'display' | 'flow-margin' | 'margin'> & {
         border: Omit<ButtonStyles['border'], 'width'>;
-        'vertical-align': string;
+        'vertical-align': TokenTypes.Css.VerticalAlign;
     };
     /**
      * The flow margins to be included in various other styles for the
@@ -458,7 +458,7 @@ export declare namespace Tokens_CSS_Style {
         } & {
             [K in T_Params['iconSizes']]: TokenTypes.Css.Number.Em;
         };
-        'vertical-align': string;
+        'vertical-align': TokenTypes.Css.VerticalAlign;
     };
     /**
      * @since 0.1.0-beta
@@ -793,6 +793,19 @@ export declare namespace Tokens_CSS_Style {
             };
         };
         /**
+         * @since 0.4.6
+         */
+        link: {
+            focus: {
+                offset: AnyTokenLevel;
+            };
+            icon: Omit<IconStyles_Spacing, 'embedded' | 'size'>;
+            underline: {
+                offset: AnyTokenLevel;
+                thickness: AnyTokenLevel;
+            };
+        };
+        /**
          * @since 0.3.0
          */
         'link-card': LinkCardStyles;
@@ -909,6 +922,10 @@ export declare namespace Tokens_CSS_Style {
          * @since 0.1.0-beta
          */
         label?: RecursivePartial<Data<T_Params>['label']>;
+        /**
+         * @since 0.4.6
+         */
+        link?: RecursivePartial<Data<T_Params>['link']>;
         /**
          * @since 0.3.0
          */

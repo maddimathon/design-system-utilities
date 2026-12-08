@@ -1,11 +1,12 @@
 ///
-/// @package @maddimathon/design-system-utilities@0.4.6-draft
+/// @package @maddimathon/design-system-utilities@0.4.6
 /// @since 0.1.0-alpha
 ///
 
 @use 'pkg:@maddimathon/utility-sass/feature-check';
 @use 'pkg:@maddimathon/utility-sass/list';
 @use 'pkg:@maddimathon/utility-sass/map';
+@use 'pkg:@maddimathon/utility-sass/meta';
 @use 'pkg:@maddimathon/utility-sass/selector';
 @use 'pkg:@maddimathon/utility-sass/string';
 
@@ -282,6 +283,8 @@ $_allUniqueIconAspectRatios: ();
                 $useIconFont: false,
                 $args...
             );
+        } @else {
+            $_: meta.keywords($args);
         }
 
         @supports (mask-image: url('../fake.svg')) {

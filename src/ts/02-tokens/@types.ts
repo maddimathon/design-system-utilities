@@ -224,6 +224,21 @@ export namespace TokenTypes {
          * @since 0.1.0-alpha
          */
         export type TextTransform = "none" | "capitalize" | "uppercase" | "lowercase" | "full-width" | "full-size-kana" | "math-auto";
+
+        /**
+         * @since 0.4.6
+         */
+        export type VerticalAlign =
+            | "baseline"
+            | "bottom"
+            | "middle"
+            | "sub"
+            | "super"
+            | "text-bottom"
+            | "text-top"
+            | "top"
+            | Number.Em
+            | Number.Percent | GlobalKeywords;
     }
 
     /**

@@ -6,7 +6,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import type { CssColours } from '@maddimathon/utility-sass';
@@ -174,6 +174,10 @@ export declare namespace TokenTypes {
          * @since 0.1.0-alpha
          */
         type TextTransform = "none" | "capitalize" | "uppercase" | "lowercase" | "full-width" | "full-size-kana" | "math-auto";
+        /**
+         * @since 0.4.6
+         */
+        type VerticalAlign = "baseline" | "bottom" | "middle" | "sub" | "super" | "text-bottom" | "text-top" | "top" | Number.Em | Number.Percent | GlobalKeywords;
     }
     /**
      * @since 0.1.0-beta

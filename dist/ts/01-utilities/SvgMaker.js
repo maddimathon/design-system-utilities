@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 /**
@@ -58,11 +58,11 @@ export class SvgMaker {
      */
     meta;
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     opts;
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     viewBox;
     constructor(data, svgAttrs = [], opts = {}) {
@@ -84,7 +84,7 @@ export class SvgMaker {
         this.meta = data.meta;
     }
     /**
-     * @since 0.4.6-draft — Added optional opts param.
+     * @since 0.4.6 — Added optional opts param.
      */
     svgAttrString(attrs = [], { definiteSize = this.opts.definiteSize, sizes: includeSizes = true, } = {}) {
         const lines = [

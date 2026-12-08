@@ -1665,17 +1665,17 @@ export namespace Tokens_Icons {
     };
 
     /**
-     * @since ___PKG_VERSION___
+     * @since 0.4.6
      */
     export namespace IconFont {
 
         /**
-         * @since ___PKG_VERSION___
+         * @since 0.4.6
          */
         export type RunnerOptions = FantasticonRunnerOptions;
 
         /**
-         * @since ___PKG_VERSION___
+         * @since 0.4.6
          */
         export type FormatOptions = {
             [ K in keyof NonNullable<FantasticonRunnerOptions[ 'formatOptions' ]> ]-?: Partial<NonNullable<NonNullable<FantasticonRunnerOptions[ 'formatOptions' ]>[ K ]>>
@@ -1688,7 +1688,7 @@ export namespace Tokens_Icons {
         };
 
         /**
-         * @since ___PKG_VERSION___
+         * @since 0.4.6
          */
         export type DefaultFormatOptions = Partial<Pick<
             FormatOptions[ 'svg' ],

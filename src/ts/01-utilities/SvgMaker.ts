@@ -85,12 +85,12 @@ export class SvgMaker<
     public readonly meta: T_Metadata;
 
     /**
-     * @since ___PKG_VERSION___
+     * @since 0.4.6
      */
     protected readonly opts: Omit<SvgMaker.Opts, 'viewBox'>;
 
     /**
-     * @since ___PKG_VERSION___
+     * @since 0.4.6
      */
     protected readonly viewBox: SvgMaker.Opts[ 'viewBox' ];
 
@@ -120,7 +120,7 @@ export class SvgMaker<
     }
 
     /**
-     * @since ___PKG_VERSION___ — Added optional opts param.
+     * @since 0.4.6 — Added optional opts param.
      */
     public svgAttrString(
         attrs: string[] = [],
@@ -246,7 +246,7 @@ export namespace SvgMaker {
     /**
      * Additional options for this SVG & its output.
      * 
-     * @since ___PKG_VERSION___
+     * @since 0.4.6
      */
     export interface Opts {
 
@@ -347,7 +347,7 @@ export namespace SvgMaker {
         svgInlineLabelled: string;
 
         /**
-         * @since ___PKG_VERSION___
+         * @since 0.4.6
          */
         viewBox: SvgMaker.Opts[ 'viewBox' ];
     };

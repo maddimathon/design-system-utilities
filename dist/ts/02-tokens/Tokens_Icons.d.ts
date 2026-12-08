@@ -4,7 +4,7 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import type { RunnerOptions as FantasticonRunnerOptions } from 'fantasticon';
@@ -267,15 +267,15 @@ export declare namespace Tokens_Icons {
         [I in T_ExtraIconNames]: Local_SvgMaker.ScssVars<I, T_ExtraIconNames>;
     };
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     export namespace IconFont {
         /**
-         * @since 0.4.6-draft
+         * @since 0.4.6
          */
         type RunnerOptions = FantasticonRunnerOptions;
         /**
-         * @since 0.4.6-draft
+         * @since 0.4.6
          */
         type FormatOptions = {
             [K in keyof NonNullable<FantasticonRunnerOptions['formatOptions']>]-?: Partial<NonNullable<NonNullable<FantasticonRunnerOptions['formatOptions']>[K]>>;
@@ -287,7 +287,7 @@ export declare namespace Tokens_Icons {
             }>;
         };
         /**
-         * @since 0.4.6-draft
+         * @since 0.4.6
          */
         type DefaultFormatOptions = Partial<Pick<FormatOptions['svg'], 'centerHorizontally' | 'centerVertically' | 'descent' | 'fixedWidth' | 'fontHeight' | 'fontStyle' | 'fontWeight' | 'normalize' | 'preserveAspectRatio'>>;
     }

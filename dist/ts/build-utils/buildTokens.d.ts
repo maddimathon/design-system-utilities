@@ -4,13 +4,13 @@
  * @packageDocumentation
  */
 /*!
- * @maddimathon/design-system-utilities@0.4.6-draft
+ * @maddimathon/design-system-utilities@0.4.6
  * @license MIT
  */
 import type { RequiredPartially } from '@maddimathon/utility-typescript/types';
 import { AbstractStage } from '@maddimathon/build-utilities';
-import type { Tokens } from '../02-tokens/Tokens.js';
 import type { Tokens_Icons } from '../02-tokens/Tokens_Icons.js';
+import type { Tokens } from '../02-tokens/Tokens.js';
 /**
  * Take a token object and write its relevant files and assets to their output directories.
  *
@@ -24,7 +24,7 @@ export declare function buildTokens(stage: AbstractStage<any, any>, tokens: Toke
  */
 export declare namespace buildTokens {
     /**
-     * @since 0.4.6-draft
+     * @since 0.4.6
      */
     type IconFontArgs = Partial<Tokens_Icons.IconFont.RunnerOptions> & {
         formatOptionsDefault?: Tokens_Icons.IconFont.DefaultFormatOptions;

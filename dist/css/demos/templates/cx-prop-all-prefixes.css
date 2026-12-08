@@ -7,7 +7,7 @@
  */
 /**
  * Design System Utilities - Template Demo - Custom Property Prefixes (with fallback)
- * @maddimathon/design-system-utilities/template@0.4.6-draft
+ * @maddimathon/design-system-utilities/template@0.4.6
  * 
  * This is a sample stylesheet with a custom property prefix and a fallback
  * prefix set in the config (i.e. — $customPropertyPrefix: "",
@@ -17824,8 +17824,8 @@ i em em em em {
 /*! START of @maddimathon/design-system-utilities/template */
 a[href] {
     --fallback-focus-ring-outline-offset: var(
-        --stroke-relative-200,
-        var(--fallback-stroke-relative-200, 0.125em)
+        --link-focus-offset,
+        var(--stroke-relative-200, var(--fallback-stroke-relative-200, 0.125em))
     );
     --fallback-icon-inline-buffer: var(--link-icon-buffer, 0.25em) !important;
     --icon-inline-buffer: var(--link-icon-buffer, 0.25em);
@@ -17861,12 +17861,15 @@ a[href] {
     border: none;
     text-decoration: underline;
     text-decoration-thickness: var(
-        --stroke-relative-100,
-        var(--fallback-stroke-relative-100, 0.0625em)
+        --link-underline-thickness,
+        var(
+            --stroke-relative-100,
+            var(--fallback-stroke-relative-100, 0.0625em)
+        )
     );
     text-underline-offset: var(
-        --stroke-relative-600,
-        var(--fallback-stroke-relative-600, 0.25em)
+        --link-underline-offset,
+        var(--stroke-relative-600, var(--fallback-stroke-relative-600, 0.25em))
     );
     hyphens: inherit;
     --fallback-focus-ring-outline-color: var(
